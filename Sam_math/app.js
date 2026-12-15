@@ -144,6 +144,7 @@
    $('pageTitle').textContent=modeInfo[mode][0];
    $('pageDescription').textContent=modeInfo[mode][1];
  }
+ window.samShowMode=showMode;
  document.querySelectorAll('.nav-item[data-mode]').forEach(btn=>btn.addEventListener('click',()=>showMode(btn.dataset.mode)));
  // پشتیبانی از آدرس‌هایی مثل index.html?mode=tools (دستیار صوتی و لینک‌ها از این استفاده می‌کنند)
  try{const m=new URLSearchParams(location.search).get('mode');showMode(m&&modeInfo[m]?m:'tools')}catch(_){showMode('tools')}

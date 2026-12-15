@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="icons/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="icon" href="icons/favicon-48.png?v=3" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-title" content="SAM MATH">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1d">
+  <title>SAM MATH | اسکن هوشمند سؤال ریاضی با SAM AI</title>
+  <meta name="description" content="عکس سؤال ریاضی یا درسی را بفرست تا SAM AI آن را بخواند و مرحله‌به‌مرحله و کامل حل کند.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="math-scanner.css">
+  <link rel="stylesheet" href="sam-xp.css">
+  <script src="digit-normalizer.js" defer></script>
+  <script src="sam-plain.js" defer></script>
+  <script src="sam-xp.js" defer></script><script src="sam-xp-tools.js" defer></script><script src="sam-riddles.js" defer></script>
+  <script src="math-scanner.js" defer></script>
+</head>
+<body class="scanner-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img class="brand-logo" src="sam-math-logo-160.png" alt="SAM MATH"></a>
+    <div class="top-actions">
+      <a class="ms-back" href="sam-ai.html">✦ بازگشت به SAM AI</a>
+      <a class="ms-back" href="index.html">خانه</a>
+      <button id="themeBtn" class="icon-btn" type="button" title="تغییر پوسته" aria-label="تغییر پوسته">◐</button>
+    </div>
+  </header>
+
+  <main class="ms-wrap">
+    <section class="ms-hero">
+      <p class="eyebrow">SMART MATH SCANNER · SAM AI</p>
+      <h1>📷 اسکن هوشمند سؤال</h1>
+      <p class="ms-lead">عکس سؤال ریاضی یا درسی‌ات را بفرست؛ SAM AI اول متن آن را دقیق می‌خواند، بعد مرحله‌به‌مرحله و کامل حلش می‌کند.</p>
+      <ul class="ms-points">
+        <li>📚 ریاضی، فیزیک، شیمی و هر سؤال درسی دیگر</li>
+        <li>🧮 جواب کامل با مراحل شماره‌گذاری‌شده و «جواب نهایی» جدا</li>
+        <li>🎁 با هر حل موفق تا ۳۰ XP در روز بگیر (هر اسکن ۱۵ XP)</li>
+      </ul>
+    </section>
+
+    <div class="ms-grid">
+      <section class="ms-card ms-upload-card" aria-labelledby="msUploadTitle">
+        <h2 id="msUploadTitle"><span class="ms-step">۱</span> عکس سؤال</h2>
+
+        <div id="msDrop" class="ms-drop" tabindex="0" role="button" aria-label="انتخاب یا رها کردن عکس سؤال">
+          <div id="msDropEmpty" class="ms-drop-empty">
+            <span class="ms-drop-icon" aria-hidden="true">📤</span>
+            <strong>عکس را اینجا رها کن یا کلیک کن</strong>
+            <small>یا از دکمه‌های پایین استفاده کن؛ می‌توانی عکس را کپی کنی و با Ctrl+V بچسبانی.</small>
+          </div>
+          <div id="msPreviewWrap" class="ms-preview-wrap" hidden>
+            <img id="msPreview" class="ms-preview" alt="پیش‌نمایش عکس سؤال">
+            <button id="msRemove" type="button" class="ms-remove" title="حذف عکس" aria-label="حذف عکس">✕</button>
+            <span id="msPreviewMeta" class="ms-preview-meta"></span>
+          </div>
+          <div id="msDropBusy" class="ms-drop-busy" hidden><span class="ms-spinner" aria-hidden="true"></span><span>در حال آماده‌سازی عکس…</span></div>
+        </div>
+
+        <p id="msUploadError" class="ms-upload-error" role="alert" hidden></p>
+
+        <input id="msFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+        <input id="msCamera" type="file" accept="image/*" capture="environment" hidden>
+
+        <div class="ms-actions">
+          <button id="msPick" type="button" class="ghost-btn">🖼 انتخاب عکس</button>
+          <button id="msCamBtn" type="button" class="ghost-btn">📷 گرفتن عکس با دوربین</button>
+        </div>
+
+        <label class="ms-label" for="msNote">توضیح یا درخواست اضافه (اختیاری)</label>
+        <textarea id="msNote" class="ms-note" rows="2" maxlength="500" placeholder="مثلاً: فقط راهنمایی کن، یا با روش تناسب حل کن…"></textarea>
+
+        <button id="msSolve" type="button" class="primary-btn ms-solve" disabled>✨ حل کن</button>
+        <p class="hint ms-privacy">عکس فقط برای همین درخواست به سرور SAM AI فرستاده می‌شود و در مرورگر تو ذخیره نمی‌شود. حداکثر حجم عکس: ۱۲ مگابایت (JPG، PNG، WEBP، GIF یا BMP).</p>
+      </section>
+
+      <section class="ms-card ms-result-card" aria-labelledby="msResultTitle" aria-live="polite">
+        <h2 id="msResultTitle"><span class="ms-step">۲</span> پاسخ مرحله‌به‌مرحله</h2>
+
+        <div id="msIdle" class="ms-state">
+          <span class="ms-state-icon" aria-hidden="true">🧠</span>
+          <strong>هنوز سؤالی فرستاده نشده</strong>
+          <p>عکس سؤال را از بخش روبه‌رو انتخاب کن؛ اینجا اول متن استخراج‌شده از عکس و بعد جواب کامل SAM AI را می‌بینی.</p>
+        </div>
+
+        <div id="msLoading" class="ms-state ms-loading" hidden>
+          <span class="ms-spinner ms-spinner-lg" aria-hidden="true"></span>
+          <strong id="msStageTitle">در حال بررسی عکس…</strong>
+          <ol class="ms-stages" id="msStages">
+            <li data-stage="upload">آماده‌سازی و ارسال عکس</li>
+            <li data-stage="read">خواندن و رونویسی سؤال از عکس</li>
+            <li data-stage="solve">حل مرحله‌به‌مرحله با SAM AI</li>
+          </ol>
+          <p class="ms-loading-note">این کار ممکن است تا حدود یک دقیقه طول بکشد؛ صفحه را نبند.</p>
+        </div>
+
+        <div id="msError" class="ms-error" hidden>
+          <strong>⚠️ پاسخ دریافت نشد</strong>
+          <p id="msErrorText"></p>
+          <p id="msErrorHint" class="ms-error-hint" hidden></p>
+          <button id="msRetry" type="button" class="ghost-btn ms-mini">دوباره تلاش کن</button>
+        </div>
+
+        <div id="msResult" class="ms-result" hidden>
+          <div class="ms-block">
+            <div class="ms-block-head">
+              <h3>📝 متن استخراج‌شده از عکس</h3>
+              <button id="msCopyTranscript" class="ghost-btn ms-mini" type="button">کپی متن</button>
+            </div>
+            <pre id="msTranscript" class="ms-transcript" dir="auto"></pre>
+          </div>
+          <div class="ms-block">
+            <div class="ms-block-head">
+              <h3>✅ پاسخ کامل SAM AI</h3>
+              <button id="msCopyAnswer" class="ghost-btn ms-mini" type="button">کپی پاسخ</button>
+            </div>
+            <div id="msAnswer" class="ms-answer" dir="auto"></div>
+            <p id="msReward" class="ms-reward" hidden></p>
+          </div>
+          <div class="ms-result-actions">
+            <button id="msAgain" type="button" class="primary-btn">📷 اسکن سؤال بعدی</button>
+            <a class="ghost-btn ms-linkbtn" href="sam-ai.html">✦ پرسش در SAM AI</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="ms-tips">
+      <h2>برای بهترین نتیجه</h2>
+      <div class="ms-tips-grid">
+        <div class="ms-tip"><span>💡</span><p>عکس را واضح و از روبه‌رو بگیر؛ نور کافی و سایهٔ کم کمک می‌کند متن دقیق‌تر خوانده شود.</p></div>
+        <div class="ms-tip"><span>✂️</span><p>اگر فقط یک سؤال مدنظرت است، کادر عکس را طوری بگیر که همان سؤال و شکلش کامل دیده شود.</p></div>
+        <div class="ms-tip"><span>✍️</span><p>اگر متن سؤال ناخوانا بود، در کادر توضیح تایپش کن تا حل دقیق‌تری بگیری.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

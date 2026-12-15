@@ -10,9 +10,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d1d">
   <title>SAM AI | دستیار هوشمند عمومی</title>
-  <link rel="stylesheet" href="sam-ai.css"><link rel="stylesheet" href="sam-features.css">
+  <link rel="stylesheet" href="sam-ai.css"><link rel="stylesheet" href="sam-features.css"><link rel="stylesheet" href="sam-xp.css">
   <script src="digit-normalizer.js" defer></script>
-  <script src="sam-plain.js" defer></script><script src="sam-ai.js" defer></script>
+  <script src="sam-plain.js" defer></script><script src="sam-xp.js" defer></script><script src="sam-xp-tools.js" defer></script><script src="sam-riddles.js" defer></script><script src="sam-ai.js" defer></script>
 </head>
 <body>
   <div class="ai-stars" aria-hidden="true"><span>π</span><span>√x</span><span>∑</span><span>∞</span><span>△</span><span>x²</span></div>
@@ -29,8 +29,32 @@
       <p id="heroGreeting" class="hero-greeting" hidden></p>
       <div class="connection-pill"><i id="connectionDot"></i><span id="connectionText">آمادهٔ اتصال؛ برای پاسخ‌گویی اینترنت لازم است.</span></div>
     </section>
+    <a class="ai-scanner-entry" href="math-scanner.html" aria-label="باز کردن اسکن هوشمند سؤال">
+      <span class="ai-scanner-icon" aria-hidden="true">📷</span>
+      <span class="ai-scanner-text"><strong>اسکن هوشمند سؤال ریاضی</strong><small>عکس سؤال را بده تا SAM AI آن را بخواند و قدم‌به‌قدم حل کند.</small></span>
+      <span class="ai-scanner-go">باز کردن اسکنر ←</span>
+    </a>
     <section class="chat-card" aria-label="گفت‌وگو با SAM AI">
       <div class="chat-head"><div><strong>گفت‌وگو با SAM AI</strong><p>پاسخ روشن · تحلیل · برنامه‌نویسی · یادگیری و ایده‌پردازی</p></div><button id="clearChat" class="ghost-btn" type="button">گفت‌وگوی تازه ↺</button></div>
+      <div class="ai-memory-panel" id="aiMemoryPanel">
+        <button type="button" class="ai-memory-toggle" id="aiMemoryToggle" aria-expanded="false" aria-controls="aiMemoryBody">
+          <span class="ai-memory-title"><span aria-hidden="true">🧠</span> حافظهٔ SAM AI</span>
+          <span class="ai-memory-count" id="aiMemoryCount">۰ مورد</span>
+          <span class="ai-memory-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="ai-memory-body" id="aiMemoryBody" hidden>
+          <p class="ai-memory-hint">هر موضوعی را که می‌خواهی SAM AI همیشه یادش بماند بگو؛ مثلاً «یادت باشه من کلاس نهم هستم» یا «remember that I prefer short answers». این حافظه فقط در همین مرورگر می‌ماند، با «گفت‌وگوی تازه» پاک نمی‌شود و تا وقتی بگویی «فراموش کن …» باقی می‌ماند.</p>
+          <div class="ai-memory-add">
+            <input id="aiMemoryInput" type="text" maxlength="240" placeholder="افزودن دستی یک موضوع..." aria-label="افزودن موضوع به حافظهٔ SAM AI">
+            <button id="aiMemoryAdd" type="button" class="ghost-btn">افزودن +</button>
+          </div>
+          <ul id="aiMemoryList" class="ai-memory-list"></ul>
+          <div class="ai-memory-foot">
+            <span id="aiMemoryEmpty" class="ai-memory-empty">هنوز چیزی در حافظه نیست.</span>
+            <button id="aiMemoryClear" type="button" class="ai-memory-clear" hidden>پاک کردن همهٔ حافظه</button>
+          </div>
+        </div>
+      </div>
       <div id="messages" class="messages" aria-live="polite">
         <article class="message assistant"><div class="avatar">Σ</div><div class="bubble"><strong>SAM AI</strong><p>سلام دوست من! 😊 می‌تونم در برنامه‌نویسی، علوم، ریاضی، نوشتن، یادگیری و ایده‌پردازی کمکت کنم. دوست داری از کجا شروع کنیم؟</p></div></article>
       </div>
@@ -60,7 +84,7 @@
       </form>
       <p id="statusMessage" class="status-message" role="status">SAM AI برای پاسخ‌گویی به اینترنت نیاز دارد؛ تاریخچه روی همین مرورگر ذخیره می‌شود. ابزارهای ریاضی SAM MATH جدا هستند.</p>
     </section>
-    <p class="privacy-note">نکته: پرسش‌ها برای دریافت پاسخ به سرور آنلاین ارسال می‌شوند. تاریخچه در حافظهٔ همین مرورگر ذخیره می‌شود و با دکمهٔ «گفت‌وگوی تازه» پاک می‌شود؛ روی دستگاه دیگر خودکار همگام نمی‌شود. اطلاعات خصوصی یا رمز عبور نفرست. </p>
+    <p class="privacy-note">نکته: پرسش‌ها برای دریافت پاسخ به سرور آنلاین ارسال می‌شوند. تاریخچه و «حافظهٔ SAM AI» فقط در حافظهٔ همین مرورگر ذخیره می‌شوند؛ گفت‌وگوی تازه تاریخچه را پاک می‌کند اما حافظه تا فرمان «فراموش کن» باقی می‌ماند. هیچ‌کدام روی دستگاه یا مرورگر دیگر همگام نمی‌شوند. اطلاعات خصوصی یا رمز عبور نفرست. </p>
     <section class="ai-notes" aria-labelledby="notesTitle">
     <h2 id="notesTitle">محدودیت‌های ساخت تصویر</h2>
     <ul class="notes-list">

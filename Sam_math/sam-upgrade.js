@@ -5,12 +5,14 @@ const $=id=>document.getElementById(id), fa=n=>String(n).replace(/\d/g,d=>'۰۱�
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}};
 function init(){
-  // First landing page and priority ordering
-  const toolsNav=document.querySelector('[data-mode="tools"]');
-  if(toolsNav){document.querySelectorAll('.nav-item[data-mode]').forEach(b=>b.classList.remove('active'));toolsNav.classList.add('active');}
-  const info={tools:['ابزارهای ریاضی','مجموعه ابزارهای هوشمند محاسباتی'],calculator:['ماشین‌حساب پیشرفته','حالت استاندارد، علمی، برنامه‌نویس و تبدیل واحد']};
-  if(window.samShowMode) window.samShowMode('tools');
-  else {const t=$('toolsPanel'),c=$('calculatorPanel');if(t&&c){t.hidden=false;c.hidden=true;}}
+  // First landing page and priority ordering — اگر آدرس ?mode= دارد (مثل ?mode=progress) همان حالت حفظ می‌شود
+  let hasUrlMode=false;try{const m=new URLSearchParams(location.search).get('mode');hasUrlMode=!!(m&&document.getElementById(m+'Panel'));}catch(_){}
+  if(!hasUrlMode){
+    const toolsNav=document.querySelector('[data-mode="tools"]');
+    if(toolsNav){document.querySelectorAll('.nav-item[data-mode]').forEach(b=>b.classList.remove('active'));toolsNav.classList.add('active');}
+    if(window.samShowMode) window.samShowMode('tools');
+    else {const t=$('toolsPanel'),c=$('calculatorPanel');if(t&&c){t.hidden=false;c.hidden=true;}}
+  }
   // Put sieve and its live table first; all other cards stay in original order.
   const grid=document.querySelector('#toolsPanel .tools-grid');
   if(grid){const sieve=grid.querySelector('#runSieve')?.closest('.tool-card');const viz=$('sieveVizCard');if(sieve)grid.prepend(sieve);if(viz)grid.insertBefore(viz,grid.children[1]||null);}
@@ -25,7 +27,10 @@ function init(){
     }
     const profile=load('sam_profile_v1',{name:''});
     if(profile.name){$('progName').textContent=profile.name;$('progNameInput').value=profile.name;}else{$('progNameInput').value='';}
-    $('progNameSave')?.addEventListener('click',()=>{const name=$('progNameInput').value.trim().slice(0,24);if(!name){$('progNameStatus').textContent='لطفاً یک نام وارد کن.';return;}save('sam_profile_v1',{name,joinedAt:load('sam_profile_v1',{joinedAt:Date.now()}).joinedAt||Date.now()});$('progName').textContent=name;$('progNameStatus').textContent='نامت ذخیره شد؛ دفعه بعد هم همین‌جا نمایش داده می‌شود.';});
+    // هم‌گام‌سازی با نامی که از HUD، پرسش اولین بازدید یا «پیشرفت من» تغییر می‌کند
+    window.addEventListener('sam:profile-changed',()=>{const p=(window.SAMXP&&SAMXP.getProfile)?SAMXP.getProfile():load('sam_profile_v1',{});const n=p.name||'';if($('progName'))$('progName').textContent=n||'مهمان';if($('progNameInput')&&document.activeElement!==$('progNameInput'))$('progNameInput').value=n;});
+    // ذخیرهٔ نام از طریق موتور XP انجام می‌شود تا XP و سابقهٔ پروفایل پاک نشود
+    $('progNameSave')?.addEventListener('click',()=>{const name=$('progNameInput').value.trim().slice(0,24);if(!name){$('progNameStatus').textContent='لطفاً یک نام وارد کن.';return;}if(window.SAMXP&&SAMXP.setName){SAMXP.setName(name);}else{const cur=load('sam_profile_v1',{joinedAt:Date.now()});save('sam_profile_v1',{...cur,name,joinedAt:cur.joinedAt||Date.now()});}$('progName').textContent=name;$('progNameStatus').textContent='نامت ذخیره شد؛ دفعه بعد هم همین‌جا نمایش داده می‌شود.';});
     const avatar=progress.querySelector('.avatar-big');if(avatar)avatar.textContent='🏆';
   }
   // Calculator modes, history and programmer/unit/date helpers

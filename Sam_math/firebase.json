@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      ".firebaserc",
+      "firebase.json",
+      "wrangler.jsonc",
+      "DEPLOY-FIREBASE-FA.txt",
+      "README-DEPLOY-FA.txt",
+      "README-FA.txt",
+      "README-V2-FA.txt",
+      "README-WINDOWS-APP-FA.txt",
+      "UPGRADE-2026-FA.txt",
+      "UPGRADE-SAM-AI-GENERAL-FA.txt",
+      "VISUAL-UPDATE-FA.txt",
+      "desktop.ini",
+      "electron-main.cjs",
+      "package.json",
+      "cloudflare-sam-ai/**",
+      ".git/**",
+      "node_modules/**",
+      "release/**"
+    ]
+  }
+}

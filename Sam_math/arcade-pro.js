@@ -162,6 +162,7 @@ function quizCard(item, onAnswer) {
       });
       const ok = v === item.answer;
       if (!ok) b.classList.add('wrong');
+      else if (window.SAMXP) window.SAMXP.reward('game-correct');
       onAnswer(ok);
     };
     return b;
@@ -311,6 +312,7 @@ register('dino', '🦖 دایناسور ریاضی', view => {
       store.set('best-dino', best);
     }
     setMsg(msg, `باختی! امتیاز ${fa(score)}. برای بازی دوباره Space را بزن یا روی صفحه ضربه بزن.`, 'bad');
+    if (window.SAMXP) window.SAMXP.reward('game-finish');
     hud();
   }
 
@@ -1042,6 +1044,7 @@ register('triangles', '🔺 مثلث‌شمار', view => {
     if (score > best) store.set('best-triangles', score);
     $('trBest').textContent = fa(Math.max(best, score));
     card.innerHTML = `<p class="ap-q">دور تمام شد 🎉</p><p class="ap-msg good">امتیاز تو: ${fa(score)} از ${fa(200)}</p><button class="ap-btn" id="trAgain" type="button">دور تازه</button>`;
+    if (window.SAMXP) window.SAMXP.reward('game-finish');
     $('trAgain').addEventListener('click', startRound);
   }
 
@@ -1136,6 +1139,7 @@ register('snake', '🐍 مار ریاضی', view => {
       phase = 'over';
       if (score > best) { best = score; store.set('best-snake', best); }
       setMsg($('snMsg'), `بازی تمام شد! امتیاز ${fa(score)}. برای بازی دوباره «شروع» را بزن.`, 'bad');
+      if (window.SAMXP) window.SAMXP.reward('game-finish');
     } else {
       resetSnake();
     }
@@ -1153,6 +1157,7 @@ register('snake', '🐍 مار ریاضی', view => {
       const food = foods[hit];
       if (food.ok) {
         score += 10;
+        if (window.SAMXP) window.SAMXP.reward('game-correct');
         setMsg($('snMsg'), 'آفرین! جواب درست بود.', 'good');
         newQuestion();
       } else {
@@ -1343,6 +1348,7 @@ register('memory', '🃏 جفت‌های ریاضی', view => {
     if (!bestMoves || moves < bestMoves) store.set('best-memory', moves);
     $('mmBest').textContent = fa(Math.min(bestMoves || moves, moves)) + ' حرکت';
     setMsg($('mmMsg'), `همهٔ جفت‌ها پیدا شد! ${fa(moves)} حرکت و ${fa(secs)} ثانیه. 🎉`, 'good');
+    if (window.SAMXP) window.SAMXP.reward('game-finish');
   }
 
   $('mmStart').addEventListener('click', newDeck);
@@ -1439,6 +1445,7 @@ register('balloons', '🎈 بالون‌ترکان', view => {
     phase = 'over';
     if (score > best) { best = score; store.set('best-balloons', best); }
     setMsg($('blMsg'), `بازی تمام شد! امتیاز ${fa(score)}. برای بازی دوباره «شروع» را بزن.`, 'bad');
+    if (window.SAMXP) window.SAMXP.reward('game-finish');
     hud();
   }
 
@@ -1447,6 +1454,7 @@ register('balloons', '🎈 بالون‌ترکان', view => {
     if (!b) return;
     if (b.ok) {
       score += 10;
+      if (window.SAMXP) window.SAMXP.reward('game-correct');
       setMsg($('blMsg'), 'درست بود! +۱۰', 'good');
       newRound();
     } else {
@@ -1660,6 +1668,7 @@ register('sudoku', '🧩 سودوکو', view => {
     stopTimer();
     store.set('sudoku-wins', store.get('sudoku-wins', 0) + 1);
     $('skWins').textContent = fa(store.get('sudoku-wins', 0));
+    if (window.SAMXP) window.SAMXP.reward('game-finish');
     say(`🏆 آفرین! جدول را در ${mmss(elapsed)} کامل و درست حل کردی.`);
     sel = null;
     render();
@@ -1883,6 +1892,7 @@ register('magic', '✨ مربع جادویی', view => {
     stopTimer();
     store.set('magic-wins', store.get('magic-wins', 0) + 1);
     $('mgWins').textContent = fa(store.get('magic-wins', 0));
+    if (window.SAMXP) window.SAMXP.reward('game-finish');
     say(`🏆 مربع جادویی کامل شد در ${mmss(elapsed)}!`);
     sel = null;
     render();

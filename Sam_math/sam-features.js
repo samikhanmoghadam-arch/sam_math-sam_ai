@@ -80,6 +80,7 @@
     const stats = getStats();
     stats[field] = (stats[field] || 0) + by;
     write(KEYS.stats, stats);
+    try { window.dispatchEvent(new CustomEvent('sam:stats-bump', { detail: { field, by } })); } catch (_) {}
   }
 
   const BADGES = [
@@ -126,8 +127,14 @@
     $('progSummary').textContent = `${faDigits(unlocked)} از ${faDigits(BADGES.length)} نشان گرفته‌ای. ادامه بده!`;
     const rank = $('progTitle');
     if (rank) {
-      const title = stats.bestScore >= 500 ? 'قهرمان آرکید' : stats.bestScore >= 250 ? 'استاد سرعت' : stats.games >= 5 ? 'بازیکن حرفه‌ای' : stats.tools >= 5 ? 'دانشمند کنجکاو' : stats.calcs >= 10 ? 'حسابگر ماهر' : 'تازه‌وارد';
-      rank.textContent = 'لقب تو: ' + title;
+      if (window.SAMXP && window.SAMXP.levelInfo) {
+        // لقب اصلی از سیستم XP و سطح می‌آید
+        const info = window.SAMXP.levelInfo(window.SAMXP.getProfile().xp);
+        rank.textContent = 'لقب تو: ' + info.rank + ' · سطح ' + window.SAMXP.fa(info.level) + ' از ' + window.SAMXP.fa(window.SAMXP.MAX_LEVEL) + ' · ' + window.SAMXP.faNum(window.SAMXP.getProfile().xp) + ' XP';
+      } else {
+        const title = stats.bestScore >= 500 ? 'قهرمان آرکید' : stats.bestScore >= 250 ? 'استاد سرعت' : stats.games >= 5 ? 'بازیکن حرفه‌ای' : stats.tools >= 5 ? 'دانشمند کنجکاو' : stats.calcs >= 10 ? 'حسابگر ماهر' : 'تازه‌وارد';
+        rank.textContent = 'لقب تو: ' + title;
+      }
     }
   }
 
@@ -660,6 +667,7 @@
         correctCount++;
         const gained = Math.round((12 + level * 5 + Math.min(streak, 8) * 2) * (1 + (streak >= 5 ? 0.25 : 0)));
         score += gained;
+        if (window.SAMXP) window.SAMXP.reward('game-correct');
         fb.textContent = `✓ درست | +${faDigits(gained)} امتیاز` + (streak >= 5 ? ` | زنجیرهٔ ${faDigits(streak)} تایی 🔥` : '');
         fb.classList.remove('error');
         pulse('ch-ok');
@@ -731,6 +739,7 @@
       stats.totalGameScore = (stats.totalGameScore || 0) + score;
       stats.gameStreak = Math.max(stats.gameStreak || 0, bestStreak);
       write(KEYS.stats, stats);
+      if (window.SAMXP) window.SAMXP.reward('game-finish');
       if (score > bestVal()) {
         write(KEYS.best, score);
         bestEl.textContent = faDigits(score);
@@ -759,6 +768,7 @@
     if (btn.dataset.mode === 'progress') btn.addEventListener('click', renderProgress);
   });
   window.addEventListener('sam:profile-changed', renderProgress);
+  window.addEventListener('sam:xp-changed', renderProgress);
 
   /* ---------- Enter داخل فرم‌ها ----------
      کد اصلی ماشین‌حساب روی Enter کل صفحه را می‌گیرد و «=» اجرا می‌کند و پیش‌فرض مرورگر را لغو می‌کند.

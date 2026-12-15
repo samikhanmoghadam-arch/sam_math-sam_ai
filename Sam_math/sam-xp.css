@@ -1,0 +1,497 @@
+/* SAM MATH · لایهٔ XP، سطح، HUD، معمای روز، امکانات بازشده و حافظهٔ SAM AI */
+:root{
+  --samxp-gold:#ffd23f; --samxp-violet:#8b5cf6; --samxp-cyan:#22d3ee; --samxp-pink:#ff5fa2;
+  --samxp-ink:#080c1b; --samxp-card:#0e1630; --samxp-line:rgba(148,163,184,.24); --samxp-text:#eef3ff; --samxp-muted:#9fb0d0;
+}
+
+/* ---------- HUD سطح و نام (گوشهٔ بالا-چپ) ---------- */
+.sam-hud{
+  position:relative; display:inline-flex; align-items:center; gap:8px; flex-shrink:0;
+  padding:5px 9px 5px 7px !important; margin:0 !important; min-height:0 !important; height:auto !important;
+  border:1px solid rgba(148,163,184,.34) !important; border-radius:15px !important;
+  background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(34,211,238,.16)) !important;
+  color:#f4f7ff !important; cursor:pointer; font-family:inherit; line-height:1.15; text-align:right;
+  box-shadow:0 6px 18px rgba(2,6,23,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sam-hud:hover{transform:translateY(-1px); border-color:rgba(103,232,249,.55) !important; box-shadow:0 8px 22px rgba(2,6,23,.36), 0 0 0 3px rgba(34,211,238,.10)}
+.sam-hud:focus-visible{outline:2px solid var(--samxp-cyan); outline-offset:2px}
+.sam-hud.sam-hud-pulse{animation:samHudPulse .7s ease}
+@keyframes samHudPulse{0%{box-shadow:0 0 0 0 rgba(255,210,63,.65)}100%{box-shadow:0 0 0 14px rgba(255,210,63,0)}}
+.sam-hud-ring{
+  position:relative; width:32px; height:32px; flex-shrink:0; border-radius:50%;
+  display:grid; place-items:center; font-weight:900; font-size:.86rem; color:#1b1300;
+  background:conic-gradient(from 210deg,#ffd23f var(--hud-p,0%),rgba(148,163,184,.3) 0);
+}
+.sam-hud-ring::before{content:""; position:absolute; inset:3px; border-radius:50%; background:#141b36; z-index:0}
+.sam-hud-ring span{position:relative; z-index:1; color:#ffe58a; font-size:.82rem; letter-spacing:-.02em}
+.sam-hud-info{display:flex; flex-direction:column; gap:3px; min-width:0}
+.sam-hud-name{font-size:.8rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:92px}
+.sam-hud-meta{display:flex; align-items:center; gap:6px; font-size:.66rem; color:#c6d3ef; white-space:nowrap}
+.sam-hud-xp{color:#ffe58a; font-weight:800}
+.sam-hud-bar{display:block; width:100%; height:4px; border-radius:99px; background:rgba(148,163,184,.28); overflow:hidden}
+.sam-hud-bar span{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#ffd23f,#ff8a3d); transition:width .45s ease}
+/* سازگاری با پوسته‌های روشن */
+body.light .sam-hud, body.light-theme .sam-hud{
+  background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(34,211,238,.14)) !important;
+  border-color:rgba(76,95,140,.35) !important; color:#18223d !important; box-shadow:0 5px 14px rgba(40,55,95,.14);
+}
+body.light .sam-hud-name, body.light-theme .sam-hud-name{color:#18223d}
+body.light .sam-hud-meta, body.light-theme .sam-hud-meta{color:#405175}
+body.light .sam-hud-xp, body.light-theme .sam-hud-xp{color:#9a6200}
+body.light .sam-hud-ring::before, body.light-theme .sam-hud-ring::before{background:#f6f8ff}
+body.light .sam-hud-ring span, body.light-theme .sam-hud-ring span{color:#7c4a00}
+body.light .sam-hud-bar, body.light-theme .sam-hud-bar{background:rgba(76,95,140,.22)}
+
+.sam-hud-floating{position:fixed; top:10px; left:10px; z-index:10030; direction:rtl}
+
+/* حباب اطلاعات HUD */
+.sam-hud-pop{
+  position:fixed; z-index:10040; width:min(310px,calc(100vw - 24px)); padding:14px; border-radius:18px;
+  background:#0d1530; color:#eef3ff; border:1px solid rgba(139,92,246,.45);
+  box-shadow:0 22px 55px rgba(2,6,23,.55), 0 0 0 1px rgba(34,211,238,.08) inset;
+  font-family:inherit; direction:rtl; text-align:right;
+}
+.sam-hud-pop[hidden]{display:none}
+.sam-hud-pop-head{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+.sam-hud-pop-avatar{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; font-size:1.25rem; background:linear-gradient(135deg,#8b5cf6,#22d3ee); color:#081022; flex-shrink:0}
+.sam-hud-pop-name{font-weight:900; font-size:.98rem; display:block}
+.sam-hud-pop-rank{font-size:.76rem; color:#9fb0d0}
+.sam-hud-pop-close{margin-inline-start:auto; background:transparent; border:0; color:#9fb0d0; font-size:1.15rem; cursor:pointer; padding:4px 7px; border-radius:9px}
+.sam-hud-pop-close:hover{background:rgba(148,163,184,.15); color:#fff}
+.sam-hud-pop-xp{display:flex; justify-content:space-between; font-size:.78rem; color:#c6d3ef; margin-bottom:6px}
+.sam-hud-pop-xp b{color:#ffe58a}
+.sam-hud-pop-bar{height:8px; border-radius:99px; background:rgba(148,163,184,.22); overflow:hidden; margin-bottom:10px}
+.sam-hud-pop-bar span{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ffd23f); transition:width .4s ease}
+.sam-hud-pop-next{font-size:.78rem; color:#c6d3ef; background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.26); border-radius:12px; padding:8px 10px; margin:0 0 10px; line-height:1.7}
+.sam-hud-pop-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.sam-hud-pop-actions button{
+  border:1px solid rgba(148,163,184,.3); background:rgba(148,163,184,.1); color:#eef3ff; border-radius:11px;
+  padding:8px 10px; font-family:inherit; font-size:.8rem; font-weight:700; cursor:pointer; line-height:1.4;
+}
+.sam-hud-pop-actions button:hover{border-color:rgba(34,211,238,.6); background:rgba(34,211,238,.14)}
+.sam-hud-pop-actions button.sam-pop-main{background:linear-gradient(135deg,#8b5cf6,#22d3ee); color:#071021; border-color:transparent}
+
+/* ---------- توست XP ---------- */
+.sam-xp-toasts{position:fixed; z-index:10080; left:50%; bottom:22px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; width:max-content; max-width:92vw}
+.sam-xp-toast{
+  display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px;
+  background:rgba(10,16,36,.96); color:#ffe58a; border:1px solid rgba(255,210,63,.42);
+  box-shadow:0 12px 30px rgba(2,6,23,.45); font-family:inherit; font-size:.86rem; font-weight:800; direction:rtl;
+  animation:samToastIn .28s ease both;
+}
+.sam-xp-toast small{color:#c6d3ef; font-weight:600; font-size:.76rem}
+.sam-xp-toast.out{animation:samToastOut .32s ease both}
+.sam-xp-toast.big{background:linear-gradient(135deg,#2a1d52,#0d2f42); border-color:rgba(103,232,249,.55); color:#fff; font-size:.95rem}
+@keyframes samToastIn{from{opacity:0; transform:translateY(14px) scale(.94)}to{opacity:1; transform:none}}
+@keyframes samToastOut{to{opacity:0; transform:translateY(-8px) scale(.96)}}
+
+/* ---------- پرسش نام (اولین بازدید) و مودال‌های عمومی ---------- */
+.sam-overlay{
+  position:fixed; inset:0; z-index:10060; display:flex; align-items:center; justify-content:center; padding:16px;
+  background:rgba(4,7,18,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); direction:rtl;
+  animation:samFadeIn .2s ease both; overflow-y:auto; overscroll-behavior:contain;
+}
+.sam-overlay[hidden]{display:none !important}
+@keyframes samFadeIn{from{opacity:0}to{opacity:1}}
+.sam-modal{
+  width:min(560px,100%); max-height:calc(100dvh - 32px); overflow-y:auto; border-radius:24px; padding:22px;
+  background:linear-gradient(165deg,#101a38 0%,#0a1024 62%,#0d1530 100%); color:#eef3ff;
+  border:1px solid rgba(139,92,246,.4); box-shadow:0 30px 80px rgba(2,6,23,.65), 0 0 0 1px rgba(34,211,238,.06) inset;
+  font-family:inherit; position:relative; animation:samPopIn .26s cubic-bezier(.2,.9,.3,1.15) both;
+}
+@keyframes samPopIn{from{opacity:0; transform:translateY(16px) scale(.97)}to{opacity:1; transform:none}}
+.sam-modal-x{
+  position:absolute; top:12px; left:12px; right:auto; width:34px; height:34px; border-radius:11px;
+  border:1px solid rgba(148,163,184,.28); background:rgba(148,163,184,.1); color:#dfe7fb; cursor:pointer; font-size:1.05rem; line-height:1;
+}
+.sam-modal-x:hover{background:rgba(255,95,162,.18); border-color:rgba(255,95,162,.5)}
+.sam-modal h2{margin:0 0 8px; font-size:1.25rem; color:#fff; line-height:1.6}
+.sam-modal p{line-height:1.9; color:#c6d3ef; font-size:.9rem; margin:8px 0}
+.sam-name-emoji{font-size:2rem; display:inline-grid; place-items:center; width:58px; height:58px; border-radius:18px; background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(34,211,238,.2)); border:1px solid rgba(103,232,249,.3); margin-bottom:8px}
+.sam-name-modal{text-align:center}
+.sam-name-modal .sam-name-emoji{display:grid; margin-inline:auto}
+.sam-name-modal .sam-field{text-align:right}
+.sam-name-modal .sam-name-actions{justify-content:center}
+.sam-name-modal .sam-hint{text-align:center}
+.sam-field{display:flex; flex-direction:column; gap:6px; margin-top:10px; text-align:right}
+.sam-field label{font-size:.8rem; color:#9fb0d0; font-weight:700}
+.sam-field input, .sam-field select, .sam-field textarea{
+  width:100%; box-sizing:border-box; border-radius:12px; border:1px solid rgba(148,163,184,.32);
+  background:#080e20; color:#f3f6ff; padding:10px 12px; font-family:inherit; font-size:.95rem; outline:none;
+}
+.sam-field input:focus, .sam-field select:focus, .sam-field textarea:focus{border-color:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+.sam-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:12px; padding:10px 16px;
+  font-family:inherit; font-weight:800; font-size:.9rem; cursor:pointer; border:1px solid rgba(148,163,184,.3);
+  background:rgba(148,163,184,.12); color:#eef3ff; line-height:1.5; transition:transform .15s ease, filter .15s ease, border-color .15s ease;
+}
+.sam-btn:hover{filter:brightness(1.1); transform:translateY(-1px)}
+.sam-btn:disabled{opacity:.5; cursor:not-allowed; transform:none}
+.sam-btn.primary{background:linear-gradient(135deg,#8b5cf6,#22d3ee); color:#061021; border-color:transparent; box-shadow:0 8px 22px rgba(34,211,238,.22)}
+.sam-btn.gold{background:linear-gradient(135deg,#ffd23f,#ff9f43); color:#231600; border-color:transparent; box-shadow:0 8px 22px rgba(255,180,60,.22)}
+.sam-btn.danger{background:rgba(255,95,120,.14); border-color:rgba(255,95,120,.45); color:#ffb3c1}
+.sam-btn.ghost{background:transparent}
+.sam-btn-row{display:flex; gap:9px; flex-wrap:wrap; margin-top:14px}
+.sam-name-actions{display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.sam-link-btn{background:transparent; border:0; color:#9fb0d0; font-family:inherit; font-size:.82rem; cursor:pointer; text-decoration:underline; padding:8px 4px}
+.sam-link-btn:hover{color:#fff}
+.sam-hint{font-size:.78rem !important; color:#8fa1c4 !important; line-height:1.8 !important}
+
+/* ---------- جشن ارتقای سطح ---------- */
+.sam-levelup{
+  position:fixed; inset:0; z-index:10100; display:grid; place-items:center; padding:16px; overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,rgba(139,92,246,.45),rgba(4,7,18,.9) 62%);
+  backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); direction:rtl; animation:samFadeIn .25s ease both;
+}
+.sam-levelup[hidden]{display:none !important}
+.sam-levelup-rays{position:absolute; inset:-40%; background:conic-gradient(from 0deg,transparent 0 8deg,rgba(255,210,63,.12) 10deg 14deg,transparent 16deg 30deg,rgba(34,211,238,.12) 32deg 36deg,transparent 38deg 52deg,rgba(255,95,162,.1) 54deg 58deg,transparent 60deg 74deg); animation:samRaysSpin 16s linear infinite; pointer-events:none}
+@keyframes samRaysSpin{to{transform:rotate(360deg)}}
+.sam-levelup-card{
+  position:relative; z-index:2; width:min(480px,100%); text-align:center; padding:26px 22px 22px; border-radius:28px;
+  background:linear-gradient(170deg,rgba(22,24,62,.96),rgba(8,13,30,.97)); color:#fff;
+  border:1px solid rgba(255,210,63,.5); box-shadow:0 0 0 1px rgba(34,211,238,.12) inset, 0 30px 90px rgba(0,0,0,.6), 0 0 80px rgba(139,92,246,.35);
+  animation:samLevelCard .55s cubic-bezier(.18,.9,.3,1.2) both;
+}
+@keyframes samLevelCard{0%{opacity:0; transform:scale(.72) translateY(26px)}70%{transform:scale(1.04)}100%{opacity:1; transform:scale(1)}}
+.sam-levelup-kicker{font-size:.8rem; letter-spacing:.08em; color:#ffd23f; font-weight:800; margin:0 0 6px}
+.sam-levelup-badge{
+  width:112px; height:112px; margin:6px auto 10px; border-radius:50%; display:grid; place-items:center; position:relative;
+  background:conic-gradient(from 0deg,#ffd23f,#ff8a3d,#ff5fa2,#8b5cf6,#22d3ee,#ffd23f);
+  box-shadow:0 0 45px rgba(255,210,63,.5); animation:samBadgeFloat 3.2s ease-in-out infinite;
+}
+.sam-levelup-badge::before{content:""; position:absolute; inset:6px; border-radius:50%; background:#0d1129}
+.sam-levelup-badge::after{content:""; position:absolute; inset:-12px; border-radius:50%; border:2px solid rgba(255,210,63,.4); animation:samBadgeRing 1.8s ease-out infinite}
+@keyframes samBadgeRing{0%{transform:scale(.85); opacity:.9}100%{transform:scale(1.3); opacity:0}}
+@keyframes samBadgeFloat{50%{transform:translateY(-6px)}}
+.sam-levelup-badge div{position:relative; z-index:1; line-height:1.1}
+.sam-levelup-badge small{display:block; font-size:.65rem; color:#c6d3ef; font-weight:700}
+.sam-levelup-badge strong{font-size:2.3rem; color:#ffe58a; font-weight:900; text-shadow:0 2px 18px rgba(255,210,63,.5)}
+.sam-levelup-card h2{margin:4px 0 4px; font-size:1.5rem; color:#fff; background:linear-gradient(90deg,#ffe58a,#67e8f9,#c4b5fd); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.sam-levelup-rank{color:#c6d3ef; font-size:.9rem; margin:0 0 12px}
+.sam-levelup-unlocks{display:flex; flex-direction:column; gap:8px; margin:12px 0 4px; text-align:right}
+.sam-levelup-unlock{
+  display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:15px; text-align:right;
+  background:linear-gradient(135deg,rgba(255,210,63,.14),rgba(139,92,246,.16)); border:1px solid rgba(255,210,63,.3);
+  animation:samUnlockIn .5s ease both;
+}
+.sam-levelup-unlock:nth-child(2){animation-delay:.12s}.sam-levelup-unlock:nth-child(3){animation-delay:.24s}
+@keyframes samUnlockIn{from{opacity:0; transform:translateX(18px)}to{opacity:1; transform:none}}
+.sam-levelup-unlock i{font-style:normal; font-size:1.45rem; width:40px; height:40px; flex-shrink:0; display:grid; place-items:center; border-radius:12px; background:rgba(8,13,30,.6)}
+.sam-levelup-unlock b{display:block; font-size:.92rem; color:#fff}
+.sam-levelup-unlock span{display:block; font-size:.76rem; color:#b9c7e4; margin-top:2px; line-height:1.6}
+.sam-levelup-unlock em{font-style:normal; font-size:.68rem; color:#ffe58a; font-weight:800; background:rgba(255,210,63,.12); border:1px solid rgba(255,210,63,.3); border-radius:8px; padding:2px 6px; margin-inline-start:auto; white-space:nowrap}
+.sam-confetti{position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden}
+.sam-confetti i{position:absolute; top:-6vh; display:block; border-radius:2px; opacity:.95; animation:samConfettiFall linear forwards}
+@keyframes samConfettiFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg); opacity:1}85%{opacity:1}100%{transform:translate3d(var(--dx,0),112vh,0) rotate(var(--rot,720deg)); opacity:.1}}
+.sam-levelup-actions{display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin-top:16px}
+
+/* ---------- معمای روزانه (ویجت گوشه) ---------- */
+.sam-riddle-widget{position:fixed; left:14px; bottom:14px; z-index:10020; direction:rtl; font-family:inherit}
+.sam-riddle-chip{
+  display:inline-flex; align-items:center; gap:8px; padding:9px 13px 9px 10px !important; border-radius:999px !important;
+  border:1px solid rgba(255,210,63,.48) !important; background:linear-gradient(135deg,#1a1c42,#0c2440) !important;
+  color:#fff !important; font-family:inherit; font-weight:800; font-size:.84rem; cursor:pointer; line-height:1.3;
+  box-shadow:0 10px 28px rgba(2,6,23,.45), 0 0 0 1px rgba(34,211,238,.08) inset; min-height:0 !important; height:auto !important;
+  transition:transform .2s ease, box-shadow .2s ease; opacity:.92; -webkit-tap-highlight-color:transparent;
+}
+.sam-riddle-chip:hover{transform:translateY(-2px); opacity:1; box-shadow:0 14px 34px rgba(2,6,23,.55), 0 0 24px rgba(255,210,63,.2)}
+.sam-riddle-chip .sam-riddle-ico{font-size:1.15rem; filter:drop-shadow(0 0 8px rgba(255,210,63,.5))}
+.sam-riddle-chip .sam-riddle-xp{font-size:.68rem; font-weight:800; color:#1c1400; background:linear-gradient(135deg,#ffd23f,#ffb648); border-radius:99px; padding:3px 7px; white-space:nowrap}
+.sam-riddle-chip.done{border-color:rgba(52,211,153,.5) !important; opacity:.86}
+.sam-riddle-chip.done .sam-riddle-ico{filter:none}
+.sam-riddle-chip.done .sam-riddle-xp{background:rgba(52,211,153,.2); color:#86efac}
+.sam-riddle-chip .sam-riddle-pulse{width:8px; height:8px; border-radius:50%; background:#ffd23f; box-shadow:0 0 0 0 rgba(255,210,63,.7); animation:samDotPulse 2.2s ease-out infinite; flex-shrink:0}
+.sam-riddle-chip.done .sam-riddle-pulse{display:none}
+@keyframes samDotPulse{0%{box-shadow:0 0 0 0 rgba(255,210,63,.65)}70%{box-shadow:0 0 0 9px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.sam-riddle-modal{width:min(600px,100%)}
+.sam-riddle-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; padding-inline-start:40px}
+.sam-riddle-tag{font-size:.72rem; font-weight:800; color:#081022; background:linear-gradient(135deg,#ffd23f,#ffb648); border-radius:99px; padding:4px 10px}
+.sam-riddle-day{font-size:.74rem; color:#9fb0d0}
+.sam-riddle-q{font-size:1rem; line-height:2; color:#f2f6ff !important; background:rgba(8,13,30,.55); border:1px solid rgba(148,163,184,.2); border-radius:16px; padding:14px 15px; white-space:pre-line; margin:10px 0 12px !important}
+.sam-riddle-opts{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.sam-riddle-opt{
+  display:flex; align-items:center; gap:9px; text-align:right; padding:11px 12px; border-radius:14px; cursor:pointer;
+  border:1px solid rgba(148,163,184,.28); background:rgba(148,163,184,.08); color:#eef3ff; font-family:inherit; font-size:.88rem; line-height:1.7;
+  transition:border-color .15s ease, background .15s ease, transform .15s ease; min-height:48px;
+}
+.sam-riddle-opt:hover:not(:disabled){border-color:rgba(103,232,249,.6); background:rgba(34,211,238,.1); transform:translateY(-1px)}
+.sam-riddle-opt b{width:25px; height:25px; flex-shrink:0; border-radius:8px; display:grid; place-items:center; background:rgba(148,163,184,.18); font-size:.78rem; color:#cfe0ff}
+.sam-riddle-opt.selected{border-color:#22d3ee; background:rgba(34,211,238,.14); box-shadow:0 0 0 2px rgba(34,211,238,.16)}
+.sam-riddle-opt.selected b{background:#22d3ee; color:#04121c}
+.sam-riddle-opt.right{border-color:rgba(52,211,153,.75); background:rgba(52,211,153,.15)}
+.sam-riddle-opt.right b{background:#34d399; color:#042016}
+.sam-riddle-opt.wrong{border-color:rgba(248,113,113,.7); background:rgba(248,113,113,.12)}
+.sam-riddle-opt.wrong b{background:#f87171; color:#2a0505}
+.sam-riddle-opt:disabled{cursor:default; opacity:.88}
+.sam-riddle-actions{display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.sam-riddle-result{margin-top:12px; padding:13px 14px; border-radius:16px; border:1px solid rgba(148,163,184,.25); background:rgba(8,13,30,.55); line-height:1.95; font-size:.88rem; color:#dbe6ff}
+.sam-riddle-result.good{border-color:rgba(52,211,153,.5); background:rgba(52,211,153,.1)}
+.sam-riddle-result.bad{border-color:rgba(248,113,113,.45); background:rgba(248,113,113,.08)}
+.sam-riddle-result strong{display:block; font-size:.98rem; margin-bottom:4px; color:#fff}
+.sam-riddle-result.good strong{color:#86efac}
+.sam-riddle-result.bad strong{color:#fca5a5}
+.sam-riddle-result .sam-riddle-why{display:block; margin-top:6px; color:#c6d3ef}
+.sam-riddle-result .sam-riddle-next{display:block; margin-top:8px; font-size:.76rem; color:#8fa1c4}
+
+/* ---------- مرکز پیشرفت (Hub) ---------- */
+#progressPanel .sam-xp-hub{display:flex; flex-direction:column; gap:16px; margin:16px 0 20px}
+.sam-xp-hero{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:center; padding:18px;
+  border-radius:22px; background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(34,211,238,.1) 55%,rgba(255,210,63,.08));
+  border:1px solid rgba(139,92,246,.36); position:relative; overflow:hidden;
+}
+.sam-xp-hero::after{content:""; position:absolute; inset-inline-start:-40px; top:-50px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle,rgba(255,210,63,.16),transparent 68%); pointer-events:none}
+.sam-xp-ring{
+  --p:0; width:118px; height:118px; border-radius:50%; display:grid; place-items:center; position:relative; flex-shrink:0;
+  background:conic-gradient(#ffd23f var(--p),rgba(148,163,184,.22) 0); box-shadow:0 0 34px rgba(255,210,63,.18);
+}
+.sam-xp-ring::before{content:""; position:absolute; inset:8px; border-radius:50%; background:#0d142b}
+.sam-xp-ring-in{position:relative; z-index:1; text-align:center; line-height:1.15}
+.sam-xp-ring-in small{display:block; font-size:.68rem; color:#9fb0d0}
+.sam-xp-ring-in strong{display:block; font-size:2.25rem; font-weight:900; color:#ffe58a}
+.sam-xp-ring-in span{font-size:.66rem; color:#c6d3ef}
+.sam-xp-hero-info h3{margin:0 0 4px; font-size:1.2rem; color:#fff}
+.sam-xp-hero-info .sam-xp-rank{font-size:.86rem; color:#67e8f9; font-weight:800; margin:0 0 8px}
+.sam-xp-bigbar{height:11px; border-radius:99px; background:rgba(148,163,184,.2); overflow:hidden; margin:6px 0 7px}
+.sam-xp-bigbar span{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ffd23f); transition:width .5s ease; min-width:4px}
+.sam-xp-hero-meta{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px}
+.sam-xp-pill{display:inline-flex; align-items:center; gap:5px; font-size:.76rem; font-weight:700; padding:5px 9px; border-radius:10px; background:rgba(8,13,30,.5); border:1px solid rgba(148,163,184,.22); color:#dbe6ff}
+.sam-xp-pill b{color:#ffe58a}
+.sam-xp-hero-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.sam-xp-section-title{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:4px 0 0; font-size:1rem; color:#fff}
+.sam-xp-section-title small{font-weight:500; color:#9fb0d0; font-size:.78rem}
+.sam-unlock-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px}
+.sam-unlock-card{
+  display:flex; gap:10px; align-items:flex-start; padding:12px; border-radius:16px; text-align:right;
+  background:rgba(8,13,30,.42); border:1px solid rgba(148,163,184,.2); position:relative; transition:transform .16s ease, border-color .16s ease;
+}
+.sam-unlock-card.open{border-color:rgba(255,210,63,.42); background:linear-gradient(150deg,rgba(255,210,63,.10),rgba(139,92,246,.1))}
+.sam-unlock-card.open:hover{transform:translateY(-2px); border-color:rgba(255,210,63,.7)}
+.sam-unlock-card.locked{opacity:.68}
+.sam-unlock-icon{width:42px; height:42px; flex-shrink:0; border-radius:13px; display:grid; place-items:center; font-size:1.35rem; background:rgba(148,163,184,.14); border:1px solid rgba(148,163,184,.22)}
+.sam-unlock-card.open .sam-unlock-icon{background:linear-gradient(135deg,rgba(255,210,63,.26),rgba(139,92,246,.24)); border-color:rgba(255,210,63,.4)}
+.sam-unlock-body{flex:1; min-width:0}
+.sam-unlock-level{display:inline-block; font-size:.66rem; font-weight:800; color:#ffe58a; background:rgba(255,210,63,.12); border:1px solid rgba(255,210,63,.28); border-radius:7px; padding:2px 6px; margin-bottom:4px}
+.sam-unlock-card.locked .sam-unlock-level{color:#b6c4e0; background:rgba(148,163,184,.12); border-color:rgba(148,163,184,.22)}
+.sam-unlock-title{display:block; font-size:.88rem; font-weight:800; color:#f3f6ff; line-height:1.55}
+.sam-unlock-desc{display:block; font-size:.74rem; color:#a9b9d8; line-height:1.75; margin-top:3px}
+.sam-unlock-use{
+  margin-top:8px; width:100%; border-radius:10px; padding:7px 10px; font-family:inherit; font-size:.78rem; font-weight:800; cursor:pointer;
+  border:1px solid rgba(255,210,63,.4); background:rgba(255,210,63,.12); color:#ffe58a; line-height:1.4;
+}
+.sam-unlock-use:hover{background:linear-gradient(135deg,#ffd23f,#ffb648); color:#231600}
+.sam-unlock-card.locked .sam-unlock-use{border-color:rgba(148,163,184,.22); background:rgba(148,163,184,.08); color:#a9b9d8; cursor:not-allowed}
+.sam-xp-guide{display:grid; grid-template-columns:repeat(auto-fill,minmax(195px,1fr)); gap:8px}
+.sam-xp-guide-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; border-radius:12px; background:rgba(8,13,30,.4); border:1px solid rgba(148,163,184,.16); font-size:.78rem; color:#dbe6ff}
+.sam-xp-guide-row span{display:flex; flex-direction:column; gap:2px}
+.sam-xp-guide-row small{font-size:.68rem; color:#8fa1c4}
+.sam-xp-guide-row b{color:#ffe58a; white-space:nowrap; font-size:.76rem}
+.sam-xp-history{display:flex; flex-direction:column; gap:6px}
+.sam-xp-history-row{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.78rem; color:#c6d3ef; padding:7px 10px; border-radius:10px; background:rgba(8,13,30,.35); border:1px solid rgba(148,163,184,.12)}
+.sam-xp-history-row b{color:#86efac; white-space:nowrap}
+.sam-xp-history-row time{color:#8fa1c4; font-size:.68rem; margin-inline-start:6px}
+.sam-xp-today{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.sam-xp-today span{font-size:.7rem; padding:3px 8px; border-radius:99px; background:rgba(8,13,30,.5); border:1px solid rgba(148,163,184,.2); color:#c6d3ef}
+.sam-xp-today span b{color:#ffe58a}
+.sam-xp-empty{font-size:.8rem; color:#8fa1c4; padding:10px; text-align:center; border:1px dashed rgba(148,163,184,.25); border-radius:12px}
+
+/* پنهان‌سازی عنوان قدیمی/کارت لقب در صورت نیاز */
+.profile-edit{grid-column:1/-1; margin-top:6px; padding-top:10px; border-top:1px dashed rgba(148,163,184,.25)}
+.profile-edit label{font-size:.8rem; color:#9fb0d0; display:block; margin-bottom:6px}
+.profile-edit-row{display:flex; gap:8px; flex-wrap:wrap}
+.profile-edit-row input{flex:1; min-width:150px; border-radius:11px; border:1px solid rgba(148,163,184,.3); background:rgba(8,13,30,.5); color:#f3f6ff; padding:9px 11px; font-family:inherit}
+.profile-title{font-size:.82rem; color:#67e8f9; font-weight:700; margin:6px 0 0}
+
+/* ---------- مودال ابزارهای بازشده ---------- */
+.sam-tool-modal{width:min(760px,100%); padding:0; overflow:hidden; display:flex; flex-direction:column; max-height:calc(100dvh - 28px)}
+.sam-tool-head{display:flex; align-items:flex-start; gap:11px; padding:18px 20px 14px; border-bottom:1px solid rgba(148,163,184,.18); background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(34,211,238,.07)); flex-shrink:0}
+.sam-tool-head .sam-unlock-icon{margin-top:2px}
+.sam-tool-head-text{flex:1; min-width:0}
+.sam-tool-head-text h2{margin:0 0 3px; font-size:1.08rem; padding-inline-end:34px}
+.sam-tool-head-text p{margin:0; font-size:.8rem; line-height:1.75}
+.sam-tool-head .sam-modal-x{position:static; flex-shrink:0; margin-inline-start:auto}
+.sam-tool-body{padding:18px 20px 20px; overflow-y:auto; overscroll-behavior:contain}
+.sam-tool-foot{display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; padding:10px 20px; border-top:1px solid rgba(148,163,184,.15); background:rgba(8,13,30,.4); font-size:.74rem; color:#8fa1c4; flex-shrink:0}
+.sam-tool-foot b{color:#ffe58a}
+
+/* اجزای مشترک ابزارها */
+.xt-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+.xt-grid.two{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.xt-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.xt-out{margin-top:14px; padding:13px 14px; border-radius:15px; background:rgba(8,13,30,.6); border:1px solid rgba(34,211,238,.28); color:#eef6ff; font-size:.9rem; line-height:2; min-height:20px; overflow-wrap:anywhere}
+.xt-out:empty{display:none}
+.xt-out.good{border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.08)}
+.xt-out.bad{border-color:rgba(248,113,113,.45); background:rgba(248,113,113,.08)}
+.xt-out h4{margin:0 0 6px; color:#ffe58a; font-size:.95rem}
+.xt-out .xt-big{display:block; font-size:1.35rem; font-weight:900; color:#ffe58a; direction:ltr; text-align:left; margin:2px 0}
+.xt-out .xt-ltr{direction:ltr; unicode-bidi:plaintext; display:inline-block}
+.xt-out ul{margin:6px 0 0; padding-inline-start:18px}
+.xt-out li{margin:2px 0}
+.xt-kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:4px}
+.xt-kv div{background:rgba(148,163,184,.08); border:1px solid rgba(148,163,184,.18); border-radius:11px; padding:8px 10px}
+.xt-kv small{display:block; color:#9fb0d0; font-size:.7rem; margin-bottom:2px}
+.xt-kv b{font-size:.95rem; color:#f3f6ff; direction:ltr; display:inline-block; unicode-bidi:plaintext}
+.xt-check{display:inline-flex; align-items:center; gap:6px; font-size:.8rem; color:#c6d3ef}
+.xt-check input{accent-color:#22d3ee; width:16px; height:16px}
+.xt-note{font-size:.75rem; color:#8fa1c4; line-height:1.8; margin:8px 0 0}
+.xt-list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.xt-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:rgba(148,163,184,.07); border:1px solid rgba(148,163,184,.18); border-radius:12px; padding:8px 10px; font-size:.82rem}
+.xt-row .grow{flex:1; min-width:120px}
+.xt-mini{padding:5px 9px !important; font-size:.74rem !important; border-radius:9px !important}
+.xt-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.xt-tab{padding:7px 12px; border-radius:10px; border:1px solid rgba(148,163,184,.25); background:rgba(148,163,184,.08); color:#dbe6ff; font-family:inherit; font-size:.8rem; font-weight:700; cursor:pointer}
+.xt-tab.active{background:linear-gradient(135deg,#8b5cf6,#22d3ee); color:#061021; border-color:transparent}
+.xt-formula{padding:10px 0; border-bottom:1px dashed rgba(148,163,184,.2); display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap}
+.xt-formula:last-child{border-bottom:0}
+.xt-formula code{direction:ltr; unicode-bidi:plaintext; display:block; font-family:ui-monospace,Consolas,monospace; font-size:.86rem; color:#8ef0ff; margin-top:3px; white-space:normal}
+.xt-formula strong{font-size:.86rem; color:#f3f6ff}
+.xt-formula small{font-size:.72rem; color:#9fb0d0; display:block; margin-top:2px}
+.xt-steps{counter-reset:xtstep; display:flex; flex-direction:column; gap:8px}
+.xt-step{position:relative; padding:9px 12px 9px 12px; border-radius:12px; background:rgba(148,163,184,.07); border:1px solid rgba(148,163,184,.16); font-size:.84rem; line-height:1.9; color:#dbe6ff}
+.xt-step b{color:#ffe58a}
+.xt-canvas-wrap{margin-top:12px; border-radius:14px; border:1px solid rgba(148,163,184,.22); background:#070c1c; overflow:hidden; padding:6px}
+.xt-canvas-wrap canvas{display:block; width:100%; height:auto}
+.xt-bank{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; margin-top:10px}
+.xt-bank button{text-align:right; font-family:inherit; cursor:pointer; padding:10px; border-radius:12px; border:1px solid rgba(148,163,184,.22); background:rgba(148,163,184,.07); color:#eef3ff; font-size:.85rem; line-height:1.7}
+.xt-bank button:hover:not(:disabled){border-color:#22d3ee; background:rgba(34,211,238,.1)}
+.xt-bank button:disabled{opacity:.55; cursor:default}
+.xt-bank button b{display:block; font-size:.75rem; color:#8ef0ff; margin-top:3px}
+.xt-progress{height:7px; background:rgba(148,163,184,.2); border-radius:99px; overflow:hidden; margin:8px 0 4px}
+.xt-progress span{display:block; height:100%; width:0%; background:linear-gradient(90deg,#22d3ee,#ffd23f); border-radius:99px; transition:width .4s ease}
+.xt-timer{font-size:2.6rem; font-weight:900; text-align:center; color:#ffe58a; direction:ltr; letter-spacing:.03em; margin:6px 0 2px; font-variant-numeric:tabular-nums}
+.xt-flash{min-height:170px; display:grid; place-items:center; text-align:center; padding:18px; border-radius:18px; background:linear-gradient(150deg,rgba(139,92,246,.18),rgba(34,211,238,.1)); border:1px solid rgba(139,92,246,.35); cursor:pointer; font-size:1.02rem; line-height:2; color:#f3f6ff; user-select:none}
+.xt-flash small{display:block; color:#9fb0d0; font-size:.74rem; margin-top:8px}
+.xt-cardnum{display:grid; place-items:center; min-height:190px; border-radius:20px; padding:16px; text-align:center; background:linear-gradient(160deg,#1a1f4a,#0a1730); border:1px solid rgba(255,210,63,.4); box-shadow:0 14px 30px rgba(2,6,23,.35); color:#fff; line-height:1.9}
+.xt-cardnum .xt-cardname{font-size:1.5rem; font-weight:900; color:#fff}
+.xt-cardnum .xt-cardrank{color:#67e8f9; font-weight:800; font-size:.9rem; margin:2px 0 8px}
+.xt-cardnum .xt-cardxp{font-size:2.1rem; font-weight:900; color:#ffe58a}
+.xt-cardnum small{color:#b9c7e4; font-size:.76rem}
+.xt-memory-list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.xt-textarea{min-height:92px; resize:vertical; line-height:1.9}
+.xt-empty{text-align:center; color:#8fa1c4; font-size:.82rem; padding:14px; border:1px dashed rgba(148,163,184,.25); border-radius:12px}
+.xt-search{margin-bottom:10px}
+.xt-badge{display:inline-block; padding:2px 8px; border-radius:99px; font-size:.7rem; font-weight:800; background:rgba(52,211,153,.16); color:#86efac; border:1px solid rgba(52,211,153,.35)}
+.xt-badge.warn{background:rgba(255,210,63,.14); color:#ffe58a; border-color:rgba(255,210,63,.35)}
+.xt-grid.three{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.xt-grid.four{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.xt-box{padding:13px 14px; border-radius:15px; background:rgba(148,163,184,.06); border:1px solid rgba(148,163,184,.18); min-width:0}
+.xt-box > strong{font-size:.86rem}
+.xt-table{width:100%; border-collapse:collapse; font-size:.78rem; text-align:right}
+.xt-table th,.xt-table td{padding:7px 8px; border-bottom:1px solid rgba(148,163,184,.16); white-space:nowrap}
+.xt-table th{color:#9fb0d0; font-weight:700; background:rgba(148,163,184,.07); text-align:right}
+.xt-table td{color:#eef3ff}
+.xt-pomo{padding:16px 12px; border-radius:18px; background:rgba(8,13,30,.5); border:1px solid rgba(148,163,184,.2); text-align:center}
+.xt-pomo-ring{
+  --p:0%; width:190px; height:190px; margin:4px auto 6px; border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:radial-gradient(circle at center, #0d1630 58%, transparent 59%), conic-gradient(#22d3ee var(--p), rgba(148,163,184,.18) 0);
+  box-shadow:0 0 34px rgba(34,211,238,.16);
+}
+.xt-pomo-ring.break{background:radial-gradient(circle at center, #0d1630 58%, transparent 59%), conic-gradient(#34d399 var(--p), rgba(148,163,184,.18) 0)}
+.xt-pomo-time{font-size:2.5rem; font-weight:900; color:#ffe58a; direction:ltr; font-variant-numeric:tabular-nums; line-height:1.1}
+.xt-pomo-ring small{color:#9fb0d0; font-size:.78rem; font-weight:700}
+.xt-opt{width:100%; text-align:right; font-family:inherit; font-size:.9rem; line-height:1.9; padding:10px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.22); background:rgba(148,163,184,.07); color:#eef3ff; cursor:pointer; display:flex; gap:8px; align-items:flex-start}
+.xt-opt b{color:#8ef0ff; flex-shrink:0}
+.xt-opt:hover{border-color:#22d3ee; background:rgba(34,211,238,.1)}
+.xt-opt.selected{border-color:#ffd23f; background:rgba(255,210,63,.14); box-shadow:0 0 0 2px rgba(255,210,63,.18)}
+.xt-flash:focus-visible{outline:2px solid #22d3ee; outline-offset:3px}
+.xt-pomo-ring{max-width:60vw}
+
+/* ---------- حافظهٔ SAM AI در صفحهٔ چت ---------- */
+.ai-memory-panel{margin:0 0 10px; border-radius:16px; border:1px solid rgba(139,92,246,.28); background:rgba(139,92,246,.07); overflow:hidden}
+.ai-memory-toggle{
+  width:100%; display:flex; align-items:center; gap:8px; padding:10px 13px; background:transparent; border:0; color:inherit;
+  font-family:inherit; font-size:.86rem; font-weight:800; cursor:pointer; text-align:right; line-height:1.5;
+}
+.ai-memory-title{display:inline-flex; align-items:center; gap:6px}
+.ai-memory-count{font-size:.72rem; font-weight:700; color:#8ef0ff; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.25); border-radius:99px; padding:2px 8px}
+.ai-memory-chevron{margin-inline-start:auto; transition:transform .2s ease; color:#9fb0d0}
+.ai-memory-toggle[aria-expanded="true"] .ai-memory-chevron{transform:rotate(180deg)}
+.ai-memory-body{padding:0 13px 12px; border-top:1px dashed rgba(139,92,246,.25)}
+.ai-memory-hint{font-size:.76rem !important; line-height:1.9 !important; color:#a9b9d8 !important; margin:9px 0 8px !important}
+.ai-memory-add{display:flex; gap:7px; flex-wrap:wrap}
+.ai-memory-add input{
+  flex:1; min-width:150px; border-radius:10px; border:1px solid rgba(148,163,184,.3); background:rgba(8,13,30,.5);
+  color:#f3f6ff; padding:8px 10px; font-family:inherit; font-size:.82rem; outline:none;
+}
+.ai-memory-add input:focus{border-color:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.ai-memory-add button{padding:8px 12px; font-size:.8rem}
+.ai-memory-list{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; max-height:190px; overflow-y:auto}
+.ai-memory-list li{display:flex; align-items:flex-start; gap:8px; padding:8px 10px; border-radius:11px; background:rgba(8,13,30,.45); border:1px solid rgba(148,163,184,.18); font-size:.8rem; line-height:1.8; color:#e6edfc}
+.ai-memory-list li span{flex:1; min-width:0; overflow-wrap:anywhere}
+.ai-memory-list li button{
+  flex-shrink:0; width:25px; height:25px; border-radius:8px; border:1px solid rgba(248,113,113,.32); background:rgba(248,113,113,.1);
+  color:#fca5a5; cursor:pointer; font-size:.8rem; line-height:1;
+}
+.ai-memory-list li button:hover{background:rgba(248,113,113,.25)}
+.ai-memory-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:8px}
+.ai-memory-empty{font-size:.74rem; color:#8fa1c4}
+.ai-memory-clear{background:transparent; border:0; color:#fca5a5; font-family:inherit; font-size:.74rem; cursor:pointer; text-decoration:underline; padding:4px}
+.ai-memory-clear:hover{color:#fff}
+.ai-memory-saved{font-size:.74rem; color:#8fa1c4; margin-top:6px !important}
+
+/* کارت ورود به اسکنر در صفحهٔ SAM AI */
+.ai-scanner-entry{
+  display:flex; align-items:center; gap:12px; margin:0 0 16px; padding:13px 15px; border-radius:18px; text-decoration:none; position:relative; z-index:1;
+  background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.12)); border:1px solid rgba(103,232,249,.36);
+  color:#eef3ff; box-shadow:0 12px 34px rgba(2,6,23,.22); transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.ai-scanner-entry:hover{transform:translateY(-2px); border-color:rgba(255,210,63,.6); box-shadow:0 16px 40px rgba(2,6,23,.32), 0 0 30px rgba(34,211,238,.12)}
+.ai-scanner-icon{width:44px; height:44px; flex-shrink:0; border-radius:14px; display:grid; place-items:center; font-size:1.45rem; background:linear-gradient(135deg,#ffd23f,#ff9f43); color:#231600}
+.ai-scanner-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; text-align:right}
+.ai-scanner-text strong{font-size:.95rem; color:#fff}
+.ai-scanner-text small{font-size:.77rem; color:#b9c7e4; line-height:1.7}
+.ai-scanner-go{font-size:.78rem; font-weight:800; color:#ffe58a; white-space:nowrap}
+body.light-theme .ai-scanner-entry{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(34,211,238,.12)); color:#18223d; border-color:rgba(76,95,140,.28)}
+body.light-theme .ai-scanner-text strong{color:#18223d}
+body.light-theme .ai-scanner-text small{color:#405175}
+body.light-theme .ai-scanner-go{color:#9a6200}
+body.light-theme .ai-memory-panel{background:rgba(139,92,246,.06); border-color:rgba(76,95,140,.22)}
+body.light-theme .ai-memory-hint{color:#405175 !important}
+body.light-theme .ai-memory-add input{background:#fff; color:#18223d; border-color:rgba(76,95,140,.3)}
+body.light-theme .ai-memory-list li{background:#fff; color:#1d2a4a; border-color:rgba(76,95,140,.2)}
+body.light-theme .ai-memory-empty, body.light-theme .ai-memory-saved{color:#5b6c8f}
+
+/* ---------- واکنش‌گرایی ---------- */
+@media (max-width:720px){
+  .sam-riddle-opts{grid-template-columns:1fr}
+  .sam-xp-hero{grid-template-columns:1fr; justify-items:center; text-align:center}
+  .sam-xp-hero-info{text-align:center}
+  .sam-xp-hero-meta, .sam-xp-hero-actions{justify-content:center}
+  .sam-xp-ring{width:104px; height:104px}
+  .sam-xp-ring-in strong{font-size:2rem}
+}
+@media (max-width:620px){
+  .topbar .top-actions{gap:8px !important}
+  .ai-topbar{height:auto !important; min-height:64px; padding-top:7px !important; padding-bottom:7px !important}
+  .ai-header-actions{gap:6px !important}
+  .sam-hud{padding:4px 7px 4px 5px !important; gap:6px !important}
+  .sam-hud-ring{width:29px; height:29px}
+  .sam-hud-name{font-size:.74rem; max-width:66px}
+  .sam-hud-meta{font-size:.6rem; gap:4px}
+  .sam-hud-bar{height:3px}
+  .sam-modal{padding:18px; border-radius:20px}
+  .sam-tool-body{padding:14px}
+  .sam-tool-head{padding:14px}
+  .sam-tool-foot{padding:9px 14px}
+}
+@media (max-width:430px){
+  .sam-hud-meta .sam-hud-rank{display:none}
+  .sam-hud-name{max-width:58px}
+  .sam-riddle-widget{left:10px; bottom:10px}
+  .sam-riddle-chip{padding:8px 10px !important; gap:6px !important; font-size:.78rem}
+  .sam-riddle-chip .sam-riddle-label-long{display:none}
+  .sam-riddle-modal{padding:16px}
+  .sam-riddle-top{padding-inline-start:34px}
+  .sam-levelup-badge{width:96px; height:96px}
+  .sam-levelup-badge strong{font-size:2rem}
+  .sam-levelup-card{padding:20px 14px 16px}
+  .sam-xp-toasts{bottom:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sam-confetti, .sam-levelup-rays{display:none !important}
+  .sam-levelup-card, .sam-modal, .sam-hud-pulse, .sam-riddle-chip .sam-riddle-pulse{animation:none !important}
+  .sam-hud, .sam-riddle-chip, .sam-unlock-card, .sam-btn{transition:none !important}
+}

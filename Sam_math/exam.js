@@ -214,6 +214,11 @@
     scoreEl.hidden = false;
     submitButton.hidden = true;
     setStatus('آزمون تمام شد؛ پاسخ‌نامه و توضیح هر سؤال زیر هر سؤال آمده است.');
+    // پاداش XP بر اساس درصد پاسخ درست (بین ۲ تا ۲۰ XP، روزانه تا سقف ۲۰)
+    if (window.SAMXP && window.SAMXP.awardExam) {
+      const res = window.SAMXP.awardExam(score, questions.length);
+      if (res && res.awarded > 0) scoreEl.textContent += ` · 🎁 ${window.SAMXP.fa(res.awarded)} XP گرفتی!`;
+    }
   }
 
   function resetExam() {

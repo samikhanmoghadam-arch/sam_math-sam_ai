@@ -5,7 +5,6 @@
   // همین آدرس را در sam-voice.js هم بگذار.
   const SAM_AI_URL = "https://sam-ai-backend.sami-math-lab.workers.dev";
   const STORAGE_KEY = 'sam_ai_conversation_v1';
-  try { localStorage.removeItem('sam_profile_v1'); } catch { /* ignore */ }
   const $ = (id) => document.getElementById(id);
   // Appearance only: independent light/dark preference for the SAM AI page.
   const themeButton = $('aiThemeBtn');
@@ -52,8 +51,221 @@
   const DEVICE_KEY = 'sam_device_v1';
   const readJSON = (key, fallback) => { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } };
   const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* مرورگر اجازه نداد */ } };
-  function profileData() { return {}; }
-  function displayName() { return ''; }
+  function profileData() {
+    try {
+      if (window.SAMXP && typeof window.SAMXP.getProfile === 'function') {
+        const p = window.SAMXP.getProfile();
+        if (p && typeof p === 'object') return p;
+      }
+    } catch { /* ignore */ }
+    const p = readJSON('sam_profile_v1', {});
+    return p && typeof p === 'object' ? p : {};
+  }
+  function displayName() {
+    const n = profileData().name;
+    return typeof n === 'string' ? n.trim() : '';
+  }
+
+  // ===== حافظهٔ بلندمدت SAM AI =====
+  // فقط در localStorage همین مرورگر (sam_ai_memory_v1)؛ پاک کردن تاریخچهٔ گفت‌وگو به آن کاری ندارد.
+  const MEMORY_KEY = 'sam_ai_memory_v1';
+  const MAX_MEMORY_ITEMS = 40;
+  const MAX_MEMORY_CHARS = 240;
+  const normFa = s => String(s ?? '')
+    .replace(/[\u200c\u200e\u200f]/g, ' ')
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[أإآ]/g, 'ا').replace(/[ۀة]/g, 'ه')
+    .replace(/[ًٌٍَُِّْ]/g, '')
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .toLowerCase()
+    .replace(/[.,،؛;:!?؟"'«»()\[\]{}\-–—_]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  function cleanMemoryText(raw) {
+    return String(raw ?? '')
+      .replace(/^[\s:：،,.\-–—]+/, '')
+      .replace(/[.!؟?؛;]+$/g, '')
+      .replace(/\s+/g, ' ').trim().slice(0, MAX_MEMORY_CHARS).trim();
+  }
+  function loadMemory() {
+    const raw = readJSON(MEMORY_KEY, []);
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    return raw.filter(m => m && typeof m.text === 'string' && m.text.trim()).map(m => {
+      let id = typeof m.id === 'string' && m.id ? m.id : ('m' + Math.random().toString(36).slice(2, 10));
+      while (seen.has(id)) id += 'x';
+      seen.add(id);
+      return { id, text: String(m.text).trim().slice(0, MAX_MEMORY_CHARS), createdAt: Number(m.createdAt) || Date.now() };
+    }).slice(-MAX_MEMORY_ITEMS);
+  }
+  let memory = loadMemory();
+  function saveMemory() { writeJSON(MEMORY_KEY, memory); }
+  function addMemory(raw) {
+    const text = cleanMemoryText(raw);
+    const key = normFa(text);
+    if (!text || !key) return { added: false, reason: 'empty' };
+    if (memory.some(m => normFa(m.text) === key)) return { added: false, reason: 'duplicate', text };
+    const item = { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, createdAt: Date.now() };
+    memory.push(item);
+    let dropped = null;
+    while (memory.length > MAX_MEMORY_ITEMS) dropped = memory.shift();
+    saveMemory();
+    renderMemory();
+    if (window.SAMXP && window.SAMXP.reward) { try { window.SAMXP.reward('memory-save'); } catch { /* ignore */ } }
+    return { added: true, item, dropped, count: memory.length };
+  }
+  function removeMemory(id) {
+    const idx = memory.findIndex(m => m.id === id);
+    if (idx < 0) return null;
+    const removed = memory.splice(idx, 1)[0];
+    saveMemory();
+    renderMemory();
+    return removed;
+  }
+  function clearMemory() {
+    const n = memory.length;
+    memory = [];
+    saveMemory();
+    renderMemory();
+    return n;
+  }
+  function findMemoryMatches(target) {
+    const t = normFa(target);
+    if (!t) return [];
+    const tTokens = t.split(' ').filter(Boolean);
+    const scored = [];
+    memory.forEach(m => {
+      const mt = normFa(m.text);
+      if (!mt) return;
+      if (mt === t || mt.includes(t) || t.includes(mt)) { scored.push({ m, score: 3 }); return; }
+      const mTokens = mt.split(' ').filter(Boolean);
+      const overlap = tTokens.filter(w => mTokens.includes(w)).length;
+      const ratio = overlap / Math.max(1, Math.min(tTokens.length, mTokens.length));
+      if (overlap >= 1 && ratio >= 0.67) scored.push({ m, score: ratio });
+    });
+    return scored.sort((a, b) => b.score - a.score).map(x => x.m);
+  }
+  function parseMemoryCommand(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return null;
+    const cleanEnd = s => String(s || '').replace(/[\s.!؟?؛;،,]+$/g, '').trim();
+    const FORGET_VERBS = '(?:فراموشم کن|فراموش کن|از حافظه(?:‌ات|ت|ت)?\\s*(?:پاک کن|حذف کن)|(?:پاک کن|حذف کن)\\s*از حافظه(?:‌ات|ت|ت)?|از یاد ببر|forget(?: about)?)';
+    const REMEMBER_VERBS = '(?:یادت باشه|یادت باشد|یادت بمونه|به یاد داشته باش|به خاطر بسپار|توی حافظه(?:‌ات|ت|ت)?\\s*(?:ذخیره کن|نگه دار|ثبت کن)|ثبت کن|حفظ کن|remember(?: that)?)';
+    if (/(?:^|\s)(?:همه(?:\s*چیز(?:ها)?|ی)?(?:\s*رو|\s*را)?\s*(?:فراموش کن|پاک کن|حذف کن)|حافظه(?:‌ات|ت|ت)?\s*(?:رو|را)?\s*(?:کامل)?\s*(?:پاک کن|خالی کن)|forget\s+(?:everything|all)|clear\s+(?:your\s+)?memory)(?:\s|[.!؟?]|$)/i.test(raw)) {
+      return { type: 'forget-all' };
+    }
+    let m = raw.match(new RegExp('^\\s*' + FORGET_VERBS + '\\s*[:：،,]?\\s*(.+)$', 'i'));
+    if (m) return { type: 'forget', target: cleanEnd(m[1]) };
+    m = raw.match(new RegExp('^\\s*(?:لطفاً?|میشه|می‌شه|می‌خوام|میخوام)?\\s*(.+?)\\s*(?:رو|را)?\\s*' + FORGET_VERBS + '\\s*[.!؟?]*$', 'i'));
+    if (m) return { type: 'forget', target: cleanEnd(m[1]) };
+    m = raw.match(new RegExp('^\\s*' + REMEMBER_VERBS + '\\s*[:：،,]?\\s*(.+)$', 'i'));
+    if (m) return { type: 'remember', text: cleanEnd(m[1]) };
+    m = raw.match(new RegExp('^\\s*(?:لطفاً?|میشه|می‌شه|می‌خوام|میخوام|یه چیزی رو|یه موضوع رو|این رو|اینو)?\\s*(.+?)\\s*(?:رو|را)?\\s*' + REMEMBER_VERBS + '\\s*[.!؟?]*$', 'i'));
+    if (m) return { type: 'remember', text: cleanEnd(m[1]) };
+    return null;
+  }
+  function runMemoryCommand(cmd) {
+    if (cmd.type === 'remember') {
+      const text = cleanMemoryText(cmd.text);
+      if (!text) return 'چیزی برای یاد سپردن نگفتی؛ مثلاً بگو: «یادت باشه من کلاس نهم هستم».';
+      const res = addMemory(text);
+      if (res.added) {
+        return `حتماً! این موضوع رو یادم می‌مونه:\n«${res.item.text}»\n\nفقط توی حافظهٔ همین مرورگر ذخیره شد (${faNumber(res.count)} مورد در حافظه) و توی همهٔ گفت‌وگوها، حتی بعد از «گفت‌وگوی تازه»، به خاطرش می‌مونم. هر وقت خواستی پاکش کنم بگو: «فراموش کن ${res.item.text}».`
+          + (res.dropped ? '\n(چون حافظه پر شد، قدیمی‌ترین مورد پاک شد.)' : '');
+      }
+      if (res.reason === 'duplicate') return `این موضوع از قبل توی حافظه‌ام هست: «${text}» 😊`;
+      return 'نتونستم این موضوع رو ذخیره کنم؛ دوباره با جملهٔ روشن‌تری امتحان کن.';
+    }
+    if (cmd.type === 'forget') {
+      const target = cleanMemoryText(cmd.target || '').replace(/^(?:که|دربارهٔ|درباره|در مورد)\s+/, '').trim();
+      if (!target) return 'چی رو فراموش کنم؟ مثلاً بگو: «فراموش کن من کلاس نهم هستم».';
+      const matches = findMemoryMatches(target);
+      if (!matches.length) {
+        const list = memory.length ? '\n\nموضوع‌های فعلی حافظه:\n' + memory.map((m, i) => `${faNumber(i + 1)}. ${m.text}`).join('\n') : '\n\nالان حافظه‌ام خالیه.';
+        return `چیزی دربارهٔ «${target}» توی حافظه‌ام پیدا نکردم.${list}`;
+      }
+      let chosen = matches[0];
+      if (matches.length > 1) {
+        const tt = normFa(target);
+        const exact = matches.filter(m => { const mt = normFa(m.text); return mt === tt || mt.includes(tt) || tt.includes(mt); });
+        if (exact.length === 1) chosen = exact[0];
+        else {
+          return `چند مورد به «${target}» مربوط‌اند؛ مشخص‌تر بگو کدوم رو فراموش کنم:\n`
+            + matches.map((m, i) => `${faNumber(i + 1)}. ${m.text}`).join('\n')
+            + `\nمثلاً: «فراموش کن ${matches[0].text}»`;
+        }
+      }
+      const removed = removeMemory(chosen.id);
+      return `انجام شد! «${removed ? removed.text : target}» رو از حافظه‌ام پاک کردم.`;
+    }
+    if (cmd.type === 'forget-all') {
+      const n = clearMemory();
+      return n ? `حافظه‌ام کامل پاک شد (${faNumber(n)} مورد). از این به بعد چیزی از قبل یادم نیست.` : 'حافظه‌ام از قبل خالی بود؛ چیزی برای پاک کردن نبود.';
+    }
+    return '';
+  }
+  function renderMemory() {
+    const countEl = $('aiMemoryCount'), listEl = $('aiMemoryList'), emptyEl = $('aiMemoryEmpty'), clearBtn = $('aiMemoryClear');
+    const n = memory.length;
+    if (countEl) countEl.textContent = n ? `${faNumber(n)} مورد` : 'خالی';
+    if (listEl) {
+      listEl.replaceChildren();
+      memory.forEach(m => {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = m.text;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = 'فراموشش کن';
+        btn.setAttribute('aria-label', `حذف «${m.text}» از حافظه`);
+        btn.textContent = '✕';
+        btn.addEventListener('click', () => {
+          const removed = removeMemory(m.id);
+          if (removed) setStatus(`«${removed.text}» از حافظهٔ SAM AI پاک شد.`);
+        });
+        li.append(span, btn);
+        listEl.appendChild(li);
+      });
+    }
+    if (emptyEl) emptyEl.hidden = n > 0;
+    if (clearBtn) clearBtn.hidden = n === 0;
+  }
+  const memoryToggle = $('aiMemoryToggle');
+  const memoryBody = $('aiMemoryBody');
+  if (memoryToggle && memoryBody) {
+    memoryToggle.addEventListener('click', () => {
+      const open = memoryToggle.getAttribute('aria-expanded') === 'true';
+      memoryToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      memoryBody.hidden = open;
+    });
+  }
+  const memoryAddBtn = $('aiMemoryAdd');
+  const memoryInput = $('aiMemoryInput');
+  function addMemoryFromUI() {
+    if (!memoryInput) return;
+    const raw = memoryInput.value.trim();
+    if (!raw) { setStatus('اول یک موضوع برای به خاطر سپردن بنویس.', true); memoryInput.focus(); return; }
+    const res = addMemory(raw);
+    if (res.added) {
+      memoryInput.value = '';
+      setStatus(`«${res.item.text}» به حافظهٔ SAM AI اضافه شد؛ در همهٔ گفت‌وگوها به خاطرش می‌مانم.`);
+    } else if (res.reason === 'duplicate') {
+      setStatus('این موضوع از قبل در حافظه هست.', true);
+    } else {
+      setStatus('این متن برای ذخیره در حافظه مناسب نیست.', true);
+    }
+  }
+  if (memoryAddBtn) memoryAddBtn.addEventListener('click', addMemoryFromUI);
+  if (memoryInput) memoryInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); addMemoryFromUI(); }
+  });
+  const memoryClearBtn = $('aiMemoryClear');
+  if (memoryClearBtn) memoryClearBtn.addEventListener('click', () => {
+    if (!memory.length) return;
+    if (!window.confirm('همهٔ موضوع‌های ذخیره‌شده در حافظهٔ SAM AI پاک شود؟')) return;
+    const n = clearMemory();
+    setStatus(`حافظهٔ SAM AI پاک شد (${faNumber(n)} مورد).`);
+  });
+  renderMemory();
   function deviceId() {
     let id = readJSON(DEVICE_KEY, '');
     if (typeof id !== 'string' || id.length < 8) {
@@ -83,7 +295,7 @@
   function renderQuota() {
     if (!quotaLine) return;
     if (!quota) { quotaLine.textContent = ''; return; }
-    const who = 'مهمان';
+    const who = displayName() || 'مهمان';
     const left = quota.enforced
       ? ` · امروز ${faNumber(quota.remaining)} از ${faNumber(quota.limit)} تصویر باقی مانده`
       : ` · سقف روزانه: ${faNumber(quota.limit)} تصویر`;
@@ -260,6 +472,24 @@
       setStatus('سؤال بیش از ۲۰۰۰ نویسه است؛ کوتاه‌ترش کن.', true);
       return;
     }
+    // دستورهای حافظه («یادت باشه ...»، «فراموش کن ...») محلی و بدون نیاز به سرور اجرا می‌شوند
+    if (mode === 'chat' && !attachment) {
+      const memCmd = parseMemoryCommand(clean);
+      if (memCmd) {
+        const reply = runMemoryCommand(memCmd);
+        addMessage('user', clean);
+        addMessage('assistant', reply);
+        history = [...history, { role: 'user', content: clean }, { role: 'assistant', content: reply }].slice(-MAX_HISTORY_MESSAGES);
+        const savedMem = saveHistory();
+        input.value = '';
+        updateCount();
+        setStatus(savedMem
+          ? 'حافظهٔ SAM AI در همین مرورگر به‌روز شد و برای همهٔ گفت‌وگوها می‌ماند.'
+          : 'حافظهٔ SAM AI به‌روز شد، اما مرورگر اجازهٔ ذخیرهٔ تاریخچه را نداد.');
+        input.focus();
+        return;
+      }
+    }
     if (!checkConfig()) return;
 
     let prompt = clean;
@@ -307,7 +537,8 @@
           web: Boolean(webToggle && webToggle.checked),
           image: makeImage,
           user: displayName(),
-          deviceId: deviceId()
+          deviceId: deviceId(),
+          memory: memory.map(m => m.text)
         }),
         signal: controller.signal
       });
@@ -340,6 +571,7 @@
       dot.className = 'online';
       if (makeImage) refreshQuota();
       connectionText.textContent = 'اتصال موفق';
+      if (window.SAMXP && window.SAMXP.reward) { try { window.SAMXP.reward('ai-chat'); } catch { /* ignore */ } }
     } catch (error) {
       const message = error.name === 'AbortError'
         ? 'زمان پاسخ‌گویی تمام شد. اینترنت، وضعیت سرور و سهمیهٔ AI را بررسی کن.'
@@ -380,11 +612,14 @@
   });
   $('clearChat').addEventListener('click', () => {
     if (busy) return;
-    if (history.length && !window.confirm('گفت‌وگوی ذخیره‌شده در این مرورگر پاک شود؟')) return;
+    if (history.length && !window.confirm('گفت‌وگوی ذخیره‌شده در این مرورگر پاک شود؟ (حافظهٔ SAM AI پاک نمی‌شود)')) return;
     history = [];
+    // فقط تاریخچهٔ گفت‌وگو پاک می‌شود؛ حافظهٔ بلندمدت (sam_ai_memory_v1) دست‌نخورده می‌ماند
     try { localStorage.removeItem(STORAGE_KEY); } catch (error) { console.warn('Could not clear local history:', error); }
     renderSavedHistory();
-    setStatus('گفت‌وگوی تازه شروع شد؛ تاریخچهٔ ذخیره‌شدهٔ این گفت‌وگو پاک شد.');
+    setStatus(memory.length
+      ? `گفت‌وگوی تازه شروع شد؛ تاریخچه پاک شد اما ${faNumber(memory.length)} موضوع در حافظهٔ SAM AI باقی ماند.`
+      : 'گفت‌وگوی تازه شروع شد؛ تاریخچهٔ ذخیره‌شدهٔ این گفت‌وگو پاک شد.');
   });
 
   if (attachButton && attachmentInput) {
@@ -510,6 +745,13 @@
       startListening();
     });
   }
+
+  // با تغییر نام کاربر (HUD یا «پیشرفت من»)، خوش‌آمد و سهمیه هم تازه می‌شوند
+  window.addEventListener('sam:profile-changed', () => {
+    greetHero();
+    renderQuota();
+    if (!history.length) renderSavedHistory();
+  });
 
   renderSavedHistory();
   updateCount();

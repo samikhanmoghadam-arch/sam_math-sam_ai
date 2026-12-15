@@ -1,0 +1,50 @@
+SAM MATH — راهنمای deploy روی Firebase Hosting (رایگان، گوگل)
+
+پوشهٔ سایت: C:\Users\silkroadnb\Desktop\my\code\Sam_math
+
+این فایل‌ها برای deploy اضافه شده‌اند:
+- firebase.json (config hosting)
+- .firebaserc (نام پروژه پیش‌فرض: sam-math)
+
+گام‌ها (PowerShell):
+
+1) نصب firebase-tools:
+   cd C:\Users\silkroadnb\Desktop\my\code\Sam_math
+   npm install -g firebase-tools
+   firebase --version
+
+   (اگر اجرای اسکریپت‌ها در PowerShell ممنوع است:)
+   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+2) ورود به حساب گوگل:
+   firebase login
+   (مرورگر باز می‌شود؛ با حساب گوگل وارد می‌شوید)
+
+3) ساخت پروژه (اختیاری اما پیشنهادی برای غیر تعاملی):
+   firebase projects:create sam-math
+   firebase use sam-math
+
+   (یا فقط پروژهٔ sam-math را بساز و .firebaserc را همان نگه دار.)
+
+4) پیش‌نمایش محلی (اختیاری):
+   firebase serve --only hosting
+   (وب‌سایت در http://localhost:5000)
+
+5) deploy:
+   firebase deploy --only hosting
+   (اگر موفق، آدرس: https://sam-math.web.app)
+
+6) تست:
+   - index.html (صفحه اصلی)
+   - geometry.html
+   - sketch.html
+   - sam-ai.html
+   - SAM AI به Worker سرو (Cloudflare) وصل است؛
+     آدرس Worker در sam-ai.js hardcode شده، پس نیازی به اقدام جدا نیست.
+
+نکات:
+- فایل‌های Electron (electron-main.cjs، package.json)، فایل‌های config
+  (firebase.json، .firebaserc، wrangler.jsonc)، فایل‌های متنی (README و UPGRADE و
+  VISUAL-UPDATE) و پوشهٔ cloudflare-sam-ai و .git در deploy لحاظ نشدند.
+- برای به‌روزرسانی بعدی: فایل‌های وب را تغییر دهید و دوباره
+  firebase deploy --only hosting را اجرا کنید.

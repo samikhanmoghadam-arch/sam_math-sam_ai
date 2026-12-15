@@ -1,0 +1,187 @@
+/* ===== اسکن هوشمند سؤال — math-scanner.css ===== */
+body.scanner-page{min-height:100vh;color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif}
+.scanner-page .topbar{flex-wrap:wrap;gap:10px}
+.scanner-page .topbar .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ms-back{
+  display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:#dbe6ff; font-size:.82rem; font-weight:700;
+  padding:9px 13px; border-radius:12px; border:1px solid rgba(148,163,184,.24); background:rgba(148,163,184,.07); transition:border-color .2s, background .2s, color .2s;
+}
+.ms-back:hover,.ms-back:focus-visible{border-color:#22d3ee; color:#fff; background:rgba(34,211,238,.12); outline:none}
+
+.ms-wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:18px 18px 46px}
+.ms-hero{margin-bottom:18px}
+.ms-hero .eyebrow{margin:0 0 6px; color:var(--cyan); font-size:.76rem; font-weight:700; letter-spacing:.06em}
+.ms-hero h1{margin:0 0 8px; font-size:clamp(1.45rem, 3.4vw, 2.15rem); line-height:1.4}
+.ms-lead{margin:0 0 10px; color:#c7d3ee; line-height:2; max-width:760px; font-size:.96rem}
+.ms-points{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.ms-points li{font-size:.8rem; color:#dbe6ff; padding:7px 12px; border-radius:99px; background:rgba(139,92,246,.12); border:1px solid rgba(139,92,246,.28)}
+
+.ms-grid{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.08fr); gap:16px; align-items:start}
+.ms-card{
+  background:linear-gradient(180deg, rgba(23,33,59,.92), rgba(14,21,42,.94)); border:1px solid rgba(148,163,184,.2);
+  border-radius:22px; padding:18px; box-shadow:0 18px 44px rgba(2,6,23,.35); min-width:0;
+}
+.ms-card h2{display:flex; align-items:center; gap:9px; margin:0 0 14px; font-size:1.05rem}
+.ms-step{
+  display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:9px;
+  background:rgba(34,211,238,.14); border:1px solid rgba(34,211,238,.34); color:#8ef0ff; font-size:.86rem; font-weight:900; flex-shrink:0;
+}
+
+/* ناحیهٔ آپلود */
+.ms-drop{
+  position:relative; border:2px dashed rgba(148,163,184,.36); border-radius:18px; min-height:220px; padding:16px;
+  display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; overflow:hidden;
+  background:rgba(8,13,30,.42); transition:border-color .2s, background .2s, box-shadow .2s;
+}
+.ms-drop:hover,.ms-drop:focus-visible{border-color:#22d3ee; background:rgba(34,211,238,.06); outline:none}
+.ms-drop.dragover{border-color:#ffd23f; background:rgba(255,210,63,.09); box-shadow:0 0 0 4px rgba(255,210,63,.14)}
+.ms-drop.has-image{cursor:default; border-style:solid; border-color:rgba(52,211,153,.45); padding:10px}
+.ms-drop-empty{display:flex; flex-direction:column; align-items:center; gap:7px; pointer-events:none}
+.ms-drop-icon{font-size:2.3rem; line-height:1}
+.ms-drop-empty strong{font-size:.98rem}
+.ms-drop-empty small{color:#9fb0d0; font-size:.78rem; line-height:1.9; max-width:330px}
+.ms-preview-wrap{position:relative; width:100%; display:flex; flex-direction:column; align-items:center; gap:8px}
+.ms-preview{max-width:100%; max-height:330px; border-radius:12px; display:block; box-shadow:0 8px 24px rgba(2,6,23,.45); background:#fff}
+.ms-preview-meta{font-size:.74rem; color:#9fb0d0}
+.ms-remove{
+  position:absolute; top:6px; left:6px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(248,113,113,.5);
+  background:rgba(15,23,42,.86); color:#fecaca; font-size:.95rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+}
+.ms-remove:hover{background:#b91c1c; color:#fff}
+.ms-drop-busy{position:absolute; inset:0; display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; background:rgba(9,13,29,.78); font-size:.84rem; color:#dbe6ff; z-index:2}
+
+.ms-upload-error{margin:9px 0 0; padding:9px 11px; border-radius:11px; background:rgba(127,29,29,.28); border:1px solid rgba(248,113,113,.4); color:#fecaca; font-size:.8rem; line-height:1.9}
+body.light .ms-upload-error{background:rgba(254,226,226,.85); color:#991b1b; border-color:rgba(220,38,38,.35)}
+.ms-actions{display:flex; gap:8px; flex-wrap:wrap; margin:11px 0 4px}
+.ms-actions .ghost-btn{flex:1; min-width:140px; justify-content:center; font-size:.84rem; padding:10px 12px}
+.ms-label{display:block; margin:12px 0 6px; font-size:.82rem; font-weight:700; color:#dbe6ff}
+.ms-note{
+  width:100%; border-radius:12px; border:1px solid rgba(148,163,184,.28); background:rgba(8,13,30,.55); color:var(--text);
+  font-family:inherit; font-size:.86rem; line-height:1.9; padding:10px 12px; resize:vertical; min-height:62px;
+}
+.ms-note:focus{outline:none; border-color:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.ms-solve{width:100%; margin-top:12px; padding:13px 16px; font-size:1rem; border-radius:14px}
+.ms-solve:disabled{opacity:.5; cursor:not-allowed; filter:grayscale(.35)}
+.ms-privacy{margin:10px 2px 0; font-size:.74rem; line-height:1.95; color:#8fa1c4}
+
+/* نتیجه */
+.ms-result-card{min-height:420px; display:flex; flex-direction:column}
+.ms-state{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px;
+  padding:26px 14px; border-radius:16px; background:rgba(8,13,30,.34); border:1px dashed rgba(148,163,184,.24);
+}
+.ms-state-icon{font-size:2.2rem}
+.ms-state strong{font-size:.98rem}
+.ms-state p{margin:0; color:#9fb0d0; font-size:.82rem; line-height:2; max-width:360px}
+.ms-loading-note{margin:4px 0 0 !important; font-size:.74rem !important; color:#8fa1c4 !important}
+.ms-spinner{
+  width:22px; height:22px; border-radius:50%; border:3px solid rgba(148,163,184,.3); border-top-color:#22d3ee;
+  display:inline-block; animation:ms-spin .8s linear infinite; flex-shrink:0;
+}
+.ms-spinner-lg{width:42px; height:42px; border-width:4px; margin-bottom:4px}
+@keyframes ms-spin{to{transform:rotate(360deg)}}
+.ms-stages{list-style:none; margin:10px 0 2px; padding:0; display:flex; flex-direction:column; gap:7px; text-align:right; width:100%; max-width:340px}
+.ms-stages li{
+  display:flex; align-items:center; gap:9px; font-size:.82rem; color:#9fb0d0; padding:8px 11px; border-radius:11px;
+  background:rgba(148,163,184,.06); border:1px solid rgba(148,163,184,.14);
+}
+.ms-stages li::before{content:'○'; color:#8fa1c4; font-size:.9rem; line-height:1}
+.ms-stages li.active{color:#fff; border-color:rgba(34,211,238,.45); background:rgba(34,211,238,.1)}
+.ms-stages li.active::before{content:'◉'; color:#22d3ee}
+.ms-stages li.done{color:#bbf7d0; border-color:rgba(52,211,153,.35); background:rgba(52,211,153,.08)}
+.ms-stages li.done::before{content:'✓'; color:#34d399; font-weight:900}
+
+.ms-error{
+  flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:16px; border-radius:16px;
+  background:rgba(127,29,29,.26); border:1px solid rgba(248,113,113,.4); color:#fee2e2;
+}
+.ms-error strong{font-size:.95rem}
+.ms-error p{margin:0; font-size:.85rem; line-height:2; color:#fecaca; overflow-wrap:anywhere}
+.ms-error-hint{padding:9px 11px; border-radius:11px; background:rgba(8,13,30,.5); border:1px dashed rgba(252,165,165,.35); color:#fde68a !important; font-size:.8rem !important}
+.ms-error .ms-mini{align-self:flex-start; margin-top:4px}
+
+.ms-result{display:flex; flex-direction:column; gap:13px}
+.ms-block{border-radius:16px; background:rgba(8,13,30,.38); border:1px solid rgba(148,163,184,.18); padding:12px 13px; min-width:0}
+.ms-block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; flex-wrap:wrap}
+.ms-block-head h3{margin:0; font-size:.88rem; color:#dbe6ff}
+.ms-mini{padding:6px 10px !important; font-size:.74rem !important; border-radius:9px !important}
+.ms-transcript{
+  margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-family:inherit; font-size:.86rem; line-height:2.05; color:#e6edff;
+  background:rgba(2,6,23,.42); border-radius:11px; padding:10px 12px; border:1px solid rgba(148,163,184,.14); max-height:230px; overflow:auto;
+}
+.ms-answer{font-size:.92rem; line-height:2.15; color:#f1f5ff; overflow-wrap:anywhere}
+.ms-answer .ms-p{margin:0 0 8px; white-space:pre-wrap}
+.ms-answer .ms-p:last-child{margin-bottom:0}
+.ms-answer .ms-head{font-weight:900; color:#8ef0ff; margin:12px 0 6px; font-size:.95rem}
+.ms-answer .ms-head:first-child{margin-top:0}
+.ms-answer .ms-step{padding:8px 11px; border-radius:12px; background:rgba(148,163,184,.07); border:1px solid rgba(148,163,184,.14); margin:0 0 7px}
+.ms-answer .ms-final{
+  margin:9px 0 0; padding:11px 13px; border-radius:13px; background:linear-gradient(90deg, rgba(52,211,153,.16), rgba(34,211,238,.1));
+  border:1px solid rgba(52,211,153,.42); color:#d1fae5; font-weight:800;
+}
+.ms-answer .ms-numline{font-variant-numeric:tabular-nums}
+.ms-reward{margin:11px 2px 0; font-size:.82rem; font-weight:800; color:#ffe58a; line-height:1.9}
+.ms-result-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.ms-result-actions .primary-btn,.ms-result-actions .ghost-btn{padding:11px 14px; border-radius:13px; font-size:.86rem}
+.ms-linkbtn{text-decoration:none; display:inline-flex; align-items:center; gap:6px}
+
+/* نکته‌ها */
+.ms-tips{margin-top:20px; border-radius:20px; border:1px solid rgba(148,163,184,.16); background:rgba(15,23,42,.45); padding:15px 16px}
+.ms-tips h2{margin:0 0 11px; font-size:.98rem}
+.ms-tips-grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px}
+.ms-tip{display:flex; gap:9px; align-items:flex-start; padding:10px 11px; border-radius:13px; background:rgba(148,163,184,.06); border:1px solid rgba(148,163,184,.12)}
+.ms-tip span{font-size:1.1rem; line-height:1.4}
+.ms-tip p{margin:0; font-size:.79rem; line-height:1.95; color:#c7d3ee}
+
+/* پوستهٔ روشن */
+body.light .scanner-page, body.light.scanner-page{color:#18223d}
+body.light .ms-back{color:#26365c; border-color:rgba(76,95,140,.28); background:rgba(255,255,255,.65)}
+body.light .ms-lead,body.light .ms-points li{color:#33456b}
+body.light .ms-points li{background:rgba(124,58,237,.08); border-color:rgba(124,58,237,.2)}
+body.light .ms-card{background:linear-gradient(180deg, #ffffff, #f4f7ff); border-color:rgba(76,95,140,.22); box-shadow:0 16px 36px rgba(30,41,90,.12)}
+body.light .ms-step{background:rgba(8,145,178,.1); border-color:rgba(8,145,178,.3); color:#0e7490}
+body.light .ms-drop{background:#eef3ff; border-color:rgba(76,95,140,.36)}
+body.light .ms-drop-empty small,body.light .ms-preview-meta,body.light .ms-state p,body.light .ms-label{color:#405175}
+body.light .ms-label{color:#26365c}
+body.light .ms-remove{background:rgba(255,255,255,.9); color:#b91c1c}
+body.light .ms-note{background:#fff; color:#18223d; border-color:rgba(76,95,140,.3)}
+body.light .ms-privacy,body.light .ms-loading-note{color:#5b6c8f !important}
+body.light .ms-state{background:#f2f6ff; border-color:rgba(76,95,140,.26)}
+body.light .ms-stages li{color:#405175; background:#fff; border-color:rgba(76,95,140,.18)}
+body.light .ms-stages li.active{color:#0f172a; background:rgba(8,145,178,.1); border-color:rgba(8,145,178,.4)}
+body.light .ms-stages li.done{color:#065f46; background:rgba(5,150,105,.1); border-color:rgba(5,150,105,.35)}
+body.light .ms-block{background:#fff; border-color:rgba(76,95,140,.2)}
+body.light .ms-block-head h3{color:#26365c}
+body.light .ms-transcript{background:#f1f5ff; color:#1d2a4a; border-color:rgba(76,95,140,.18)}
+body.light .ms-answer{color:#18223d}
+body.light .ms-answer .ms-head{color:#0e7490}
+body.light .ms-answer .ms-step{background:rgba(148,163,184,.13); border-color:rgba(76,95,140,.18)}
+body.light .ms-answer .ms-final{color:#065f46; background:linear-gradient(90deg, rgba(5,150,105,.14), rgba(8,145,178,.08)); border-color:rgba(5,150,105,.4)}
+body.light .ms-reward{color:#a16207}
+body.light .ms-error{background:rgba(254,226,226,.8); border-color:rgba(220,38,38,.35); color:#7f1d1d}
+body.light .ms-error p{color:#991b1b}
+body.light .ms-error-hint{background:#fff7ed; color:#92400e !important}
+body.light .ms-drop-busy{background:rgba(255,255,255,.86); color:#26365c}
+body.light .ms-tips{background:#fff; border-color:rgba(76,95,140,.2)}
+body.light .ms-tip{background:#f4f7ff; border-color:rgba(76,95,140,.16)}
+body.light .ms-tip p{color:#33456b}
+
+@media (max-width: 920px){
+  .ms-grid{grid-template-columns:1fr}
+  .ms-result-card{min-height:0}
+  .ms-tips-grid{grid-template-columns:1fr}
+}
+@media (max-width: 560px){
+  .ms-wrap{padding:12px 12px 36px}
+  .ms-card{padding:14px; border-radius:18px}
+  .ms-hero h1{font-size:1.35rem}
+  .ms-lead{font-size:.88rem}
+  .ms-points li{font-size:.74rem; padding:6px 10px}
+  .ms-drop{min-height:180px; padding:12px}
+  .ms-actions .ghost-btn{min-width:0; flex:1 1 130px}
+  .scanner-page .topbar{padding-inline:12px}
+  .ms-back{font-size:.76rem; padding:8px 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ms-spinner{animation-duration:2.4s}
+}
