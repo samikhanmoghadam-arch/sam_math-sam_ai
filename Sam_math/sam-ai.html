@@ -9,25 +9,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d1d">
-  <title>SAM AI | دستیار هوشمند عمومی</title>
-  <link rel="stylesheet" href="sam-ai.css"><link rel="stylesheet" href="sam-features.css"><link rel="stylesheet" href="sam-xp.css">
+  <title>SAM AI | میز مطالعهٔ هوشمند سام‌مث</title>
+  <link rel="stylesheet" href="sam-ai.css"><link rel="stylesheet" href="sam-features.css"><link rel="stylesheet" href="sam-xp.css"><link rel="stylesheet" href="sam-theme.css"><script src="sam-desk-theme.js" defer></script>
   <script src="digit-normalizer.js" defer></script>
   <script src="sam-plain.js" defer></script><script src="sam-xp.js" defer></script><script src="sam-xp-tools.js" defer></script><script src="sam-riddles.js" defer></script><script src="sam-ai.js" defer></script>
 </head>
-<body>
+<body class="ai-page">
   <div class="ai-stars" aria-hidden="true"><span>π</span><span>√x</span><span>∑</span><span>∞</span><span>△</span><span>x²</span></div>
   <header class="ai-topbar">
-    <a class="ai-brand" href="index.html"><img class="brand-logo" src="sam-math-logo-160.png" alt="SAM MATH"></a>
-    <div class="ai-header-actions"><button id="aiThemeBtn" class="ghost-btn theme-toggle" type="button" title="تغییر حالت روشن و تاریک" aria-label="تغییر حالت روشن و تاریک">◐ روشن / تاریک</button><a class="back-link" href="index.html">← بازگشت به سام‌مث</a></div>
+    <a class="ai-brand" href="index.html"><img class="brand-logo" src="sam-math-logo-160.png" alt="SAM MATH"><span class="ai-brand-text"><strong>SAM MATH</strong><small>میز مطالعهٔ هوشمند</small></span></a>
+    <div class="ai-header-actions"><button id="aiThemeBtn" class="ghost-btn theme-toggle" type="button" title="تغییر به حالت دفتر مشق" aria-label="تغییر حالت نمایش: دفتر مشق یا تخته‌سیاه">☀️ دفتر مشق</button><a class="back-link" href="index.html">← بازگشت به سام‌مث</a></div>
   </header>
   <main class="ai-shell">
     <section class="hero">
-      <div class="orb">✦</div>
-      <p class="eyebrow">YOUR GENERAL AI COMPANION</p>
-      <h1>سلام! من <span>SAM AI</span> هستم.</h1>
-      <p class="hero-copy">هر چیزی می‌خواهی بپرس؛ از برنامه‌نویسی و علم تا نوشتن، یادگیری و ایده‌های تازه.</p>
-      <p id="heroGreeting" class="hero-greeting" hidden></p>
-      <div class="connection-pill"><i id="connectionDot"></i><span id="connectionText">آمادهٔ اتصال؛ برای پاسخ‌گویی اینترنت لازم است.</span></div>
+      <div class="orb" aria-hidden="true">π</div>
+      <div class="hero-main">
+        <p class="eyebrow">SAM MATH · میز مطالعهٔ هوشمند</p>
+        <h1>اینجا <span>میز مطالعهٔ</span> توست؛ با یک دستیار همراه.</h1>
+        <p class="hero-copy">سؤال درسی، تمرین ریاضی، ایدهٔ نوشتن یا پروژهٔ برنامه‌نویسی؛ همه را روی یک میز جمع کرده‌ایم. عکس سؤالت را اسکن کن، با SAM AI گفت‌وگو کن و از ابزارهای ریاضی سام‌مث هم کمک بگیر.</p>
+        <p id="heroGreeting" class="hero-greeting" hidden></p>
+        <div class="connection-pill"><i id="connectionDot"></i><span id="connectionText">آمادهٔ اتصال؛ برای پاسخ‌گویی اینترنت لازم است.</span></div>
+        <nav class="study-links" aria-label="قفسهٔ مطالعه در سام‌مث">
+          <span class="study-links-label">قفسهٔ مطالعه:</span>
+          <a href="index.html?mode=tools"><span aria-hidden="true">🧮</span> ابزارهای ریاضی</a>
+          <a href="index.html?mode=assistant"><span aria-hidden="true">📘</span> دستیار ریاضی</a>
+          <a href="index.html?mode=exam"><span aria-hidden="true">📝</span> آزمون‌ساز</a>
+          <a href="index.html?mode=challenge"><span aria-hidden="true">🎯</span> آرکید چالش</a>
+          <a href="index.html?mode=progress"><span aria-hidden="true">🏅</span> پیشرفت من</a>
+        </nav>
+      </div>
     </section>
     <a class="ai-scanner-entry" href="math-scanner.html" aria-label="باز کردن اسکن هوشمند سؤال">
       <span class="ai-scanner-icon" aria-hidden="true">📷</span>
@@ -35,7 +45,7 @@
       <span class="ai-scanner-go">باز کردن اسکنر ←</span>
     </a>
     <section class="chat-card" aria-label="گفت‌وگو با SAM AI">
-      <div class="chat-head"><div><strong>گفت‌وگو با SAM AI</strong><p>پاسخ روشن · تحلیل · برنامه‌نویسی · یادگیری و ایده‌پردازی</p></div><button id="clearChat" class="ghost-btn" type="button">گفت‌وگوی تازه ↺</button></div>
+      <div class="chat-head"><div><strong>دفتر پرسش و پاسخ</strong><p>با SAM AI بنویس، بپرس و یاد بگیر · پاسخ روشن · تحلیل · برنامه‌نویسی · ایده‌پردازی</p></div><button id="clearChat" class="ghost-btn" type="button">گفت‌وگوی تازه ↺</button></div>
       <div class="ai-memory-panel" id="aiMemoryPanel">
         <button type="button" class="ai-memory-toggle" id="aiMemoryToggle" aria-expanded="false" aria-controls="aiMemoryBody">
           <span class="ai-memory-title"><span aria-hidden="true">🧠</span> حافظهٔ SAM AI</span>

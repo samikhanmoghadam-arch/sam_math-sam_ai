@@ -1,0 +1,1085 @@
+/* ==========================================================================
+   SAM MATH · «رنگ میز مطالعه»
+   پالت‌های رنگی مشترک همهٔ صفحه‌ها + پنجرهٔ انتخاب رنگ
+   این فایل آخرین استایل بارگذاری‌شده در همهٔ صفحه‌هاست.
+   ========================================================================== */
+
+/* ---------- ۱) پالت‌ها ---------- */
+/* تخته‌سبز */
+html body[data-palette="green"]{
+  --bg:#0f2f27;
+  --bg-hi:#173f34;
+  --bg-lo:#0a241e;
+  --panel:rgba(8,31,25,.74);
+  --panel2:rgba(255,255,255,.07);
+  --panel-2:rgba(255,255,255,.065);
+  --panel-a:rgba(10,36,29,.86);
+  --panel-b:rgba(8,28,22,.72);
+  --panel-solid:#0d2b23;
+  --well:#0a211b;
+  --text:#f5f1e3;
+  --muted:#bfd1c5;
+  --line:rgba(245,241,227,.22);
+  --strong-line:rgba(245,241,227,.45);
+  --border:rgba(245,241,227,.22);
+  --border-color:rgba(245,241,227,.22);
+  --brand:#ffe08a;
+  --brand-ink:#ffe08a;
+  --brand-soft:rgba(255,224,138,.14);
+  --brand-shadow:rgba(0,0,0,.32);
+  --on-brand:#13261f;
+  --accent:#ffe08a;
+  --accent-soft:rgba(255,224,138,.12);
+  --gold:#ffd166;
+  --gold-ink:#ffd166;
+  --ok:#8de5b8;
+  --good:#8de5b8;
+  --danger:#ff9db0;
+  --highlight:rgba(255,224,138,.24);
+  --cyan:#ffe08a;
+  --purple:#ffd166;
+  --topbar-bg:#091f1aeb;
+  --topbar-border:#6b4a2f;
+  --hud-bg:rgba(9,33,27,.88);
+  --glow1:rgba(255,255,255,.075);
+  --glow2:rgba(255,224,138,.075);
+  --chalk-line:rgba(245,241,227,.10);
+  --chalk-text:rgba(245,241,227,.15);
+  --board-bg:#0b241d;
+  --board-edge:#081f19;
+  --board-grid:rgba(245,241,227,.10);
+  --board-axis:#e6dcbf;
+  --board-label:#e6dcbf;
+  --board-border:rgba(255,224,138,.5);
+  --card-bg:rgba(255,255,255,.045);
+  --chat-bg:linear-gradient(165deg,rgba(12,39,32,.92),rgba(7,27,22,.9));
+  --bubble-bg:rgba(255,255,255,.06);
+  --user-bubble:rgba(255,224,138,.11);
+  --user-line:rgba(255,224,138,.38);
+  --card-shadow:0 24px 60px rgba(0,0,0,.32);
+  --overlay-bg:rgba(4,20,16,.9);
+  --picker-overlay:rgba(4,18,14,.58);
+}
+
+/* تخته‌آبی */
+html body[data-palette="blue"]{
+  --bg:#0f2238;
+  --bg-hi:#17324e;
+  --bg-lo:#081626;
+  --panel:rgba(8,25,44,.78);
+  --panel2:rgba(255,255,255,.07);
+  --panel-2:rgba(255,255,255,.065);
+  --panel-a:rgba(14,37,60,.90);
+  --panel-b:rgba(8,24,42,.78);
+  --panel-solid:#0c2036;
+  --well:#081a2c;
+  --text:#eef6ff;
+  --muted:#b7cce1;
+  --line:rgba(226,240,255,.22);
+  --strong-line:rgba(226,240,255,.45);
+  --border:rgba(226,240,255,.22);
+  --border-color:rgba(226,240,255,.22);
+  --brand:#8fe1ff;
+  --brand-ink:#8fe1ff;
+  --brand-soft:rgba(143,225,255,.14);
+  --brand-shadow:rgba(0,0,0,.35);
+  --on-brand:#05202e;
+  --accent:#8fe1ff;
+  --accent-soft:rgba(143,225,255,.12);
+  --gold:#ffd166;
+  --gold-ink:#ffd166;
+  --ok:#85e0c2;
+  --good:#85e0c2;
+  --danger:#ff9db0;
+  --highlight:rgba(143,225,255,.24);
+  --cyan:#8fe1ff;
+  --purple:#ffd166;
+  --topbar-bg:#071829eb;
+  --topbar-border:#2d5276;
+  --hud-bg:rgba(8,25,42,.9);
+  --glow1:rgba(143,225,255,.08);
+  --glow2:rgba(143,225,255,.06);
+  --chalk-line:rgba(226,240,255,.10);
+  --chalk-text:rgba(226,240,255,.16);
+  --board-bg:#0b2035;
+  --board-edge:#071a2c;
+  --board-grid:rgba(226,240,255,.10);
+  --board-axis:#cfe3f5;
+  --board-label:#cfe3f5;
+  --board-border:rgba(143,225,255,.5);
+  --card-bg:rgba(255,255,255,.045);
+  --chat-bg:linear-gradient(165deg,rgba(14,37,60,.94),rgba(8,24,42,.92));
+  --bubble-bg:rgba(255,255,255,.06);
+  --user-bubble:rgba(143,225,255,.11);
+  --user-line:rgba(143,225,255,.38);
+  --card-shadow:0 24px 60px rgba(0,0,0,.36);
+  --overlay-bg:rgba(3,14,26,.92);
+  --picker-overlay:rgba(3,14,24,.6);
+  /* بازرنگ‌سازی خودکار رنگ‌های خام تخته‌سبز برای این پالت */
+  --t-c-091f1aeb:rgba(9,21,37,.922);
+  --t-c-0a211b:#0a1727;
+  --t-c-0a241e:#0a182b;
+  --t-c-0b2b1f:#0a1c33;
+  --t-c-0d2b23:#0d1e33;
+  --t-c-0f2f27:#0f2138;
+  --t-c-0f352b:#0f243f;
+  --t-c-0f3a2e:#0e2645;
+  --t-c-13261f:#141f2d;
+  --t-c-173f34:#182e4b;
+  --t-c-1a4a3b:#1b3558;
+  --t-c-2b1d00:#05202e;
+  --t-c-2b3a5c:#284362;
+  --t-c-6b4a2f:#2d5276;
+  --t-c-8a9a8f:#788fa6;
+  --t-c-8de5b8:#85e0c2;
+  --t-c-9aa7b5:#7da5cc;
+  --t-c-a9ecc8:#a1e7d0;
+  --t-c-bfd1c5:#aac5e0;
+  --t-c-c8d6cb:#b7cce1;
+  --t-c-c9f3de:#c0efe0;
+  --t-c-d9cfae:#eef6ff;
+  --t-c-f2a93b:#36baf2;
+  --t-c-f5f1e3:#f2f9ff;
+  --t-c-f6c453:#60dcfb;
+  --t-c-ffe08a:#8fe1ff;
+  --t-c-fffdf6:#f2f9ff;
+  --t-rgba-10-36-29-82:rgba(10,24,43,.82);
+  --t-rgba-10-36-29-86:rgba(10,24,43,.86);
+  --t-rgba-10-36-29-88:rgba(10,24,43,.88);
+  --t-rgba-10-36-29-9:rgba(10,24,43,.9);
+  --t-rgba-10-36-29-98:rgba(10,24,43,.98);
+  --t-rgba-12-39-32-98:rgba(12,27,46,.98);
+  --t-rgba-122-74-10-25:rgba(5,32,46,.25);
+  --t-rgba-141-229-184-08:rgba(133,224,194,.08);
+  --t-rgba-141-229-184-1:rgba(133,224,194,.1);
+  --t-rgba-141-229-184-10:rgba(133,224,194,.1);
+  --t-rgba-141-229-184-12:rgba(133,224,194,.12);
+  --t-rgba-141-229-184-14:rgba(133,224,194,.14);
+  --t-rgba-141-229-184-15:rgba(133,224,194,.15);
+  --t-rgba-141-229-184-16:rgba(133,224,194,.16);
+  --t-rgba-141-229-184-18:rgba(133,224,194,.18);
+  --t-rgba-141-229-184-2:rgba(133,224,194,.2);
+  --t-rgba-141-229-184-28:rgba(133,224,194,.28);
+  --t-rgba-141-229-184-35:rgba(133,224,194,.35);
+  --t-rgba-141-229-184-45:rgba(133,224,194,.45);
+  --t-rgba-141-229-184-5:rgba(133,224,194,.5);
+  --t-rgba-141-229-184-55:rgba(133,224,194,.55);
+  --t-rgba-242-169-59-1:rgba(54,186,242,.1);
+  --t-rgba-242-169-59-14:rgba(54,186,242,.14);
+  --t-rgba-242-169-59-16:rgba(54,186,242,.16);
+  --t-rgba-242-169-59-22:rgba(54,186,242,.22);
+  --t-rgba-242-169-59-4:rgba(54,186,242,.4);
+  --t-rgba-242-169-59-45:rgba(54,186,242,.45);
+  --t-rgba-245-241-227-10:rgba(242,249,255,.1);
+  --t-rgba-245-241-227-15:rgba(242,249,255,.15);
+  --t-rgba-245-241-227-18:rgba(242,249,255,.18);
+  --t-rgba-245-241-227-2:rgba(242,249,255,.2);
+  --t-rgba-245-241-227-22:rgba(242,249,255,.22);
+  --t-rgba-245-241-227-25:rgba(242,249,255,.25);
+  --t-rgba-245-241-227-28:rgba(242,249,255,.28);
+  --t-rgba-245-241-227-32:rgba(242,249,255,.32);
+  --t-rgba-255-224-138-075:rgba(143,225,255,.075);
+  --t-rgba-255-224-138-08:rgba(143,225,255,.08);
+  --t-rgba-255-224-138-1:rgba(143,225,255,.1);
+  --t-rgba-255-224-138-16:rgba(143,225,255,.16);
+  --t-rgba-255-224-138-18:rgba(143,225,255,.18);
+  --t-rgba-255-224-138-20:rgba(143,225,255,.2);
+  --t-rgba-255-224-138-35:rgba(143,225,255,.35);
+  --t-rgba-255-224-138-4:rgba(143,225,255,.4);
+  --t-rgba-255-224-138-5:rgba(143,225,255,.5);
+  --t-rgba-4-20-16-9:rgba(3,12,24,.9);
+  --t-rgba-43-58-92-25:rgba(40,67,98,.25);
+  --t-rgba-7-27-22-98:rgba(7,18,32,.98);
+  --t-rgba-8-28-22-68:rgba(8,19,33,.68);
+  --t-rgba-8-28-22-72:rgba(8,19,33,.72);
+  --t-rgba-8-28-22-8:rgba(8,19,33,.8);
+  --t-rgba-8-28-22-82:rgba(8,19,33,.82);
+  --t-rgba-8-28-22-98:rgba(8,19,33,.98);
+  --t-rgba-9-31-25-86:rgba(9,21,37,.86);
+  --t-rgba-9-33-27-88:rgba(9,22,39,.88);
+}
+
+/* تخته‌صورتی */
+html body[data-palette="pink"]{
+  --bg:#2e1421;
+  --bg-hi:#431e32;
+  --bg-lo:#1e0c14;
+  --panel:rgba(38,15,28,.78);
+  --panel2:rgba(255,255,255,.07);
+  --panel-2:rgba(255,255,255,.065);
+  --panel-a:rgba(56,22,41,.90);
+  --panel-b:rgba(38,15,29,.80);
+  --panel-solid:#30142a;
+  --well:#26101f;
+  --text:#fff2f8;
+  --muted:#e1c1d1;
+  --line:rgba(255,238,246,.22);
+  --strong-line:rgba(255,238,246,.45);
+  --border:rgba(255,238,246,.22);
+  --border-color:rgba(255,238,246,.22);
+  --brand:#ff99be;
+  --brand-ink:#ff99be;
+  --brand-soft:rgba(255,153,190,.15);
+  --brand-shadow:rgba(0,0,0,.38);
+  --on-brand:#37061b;
+  --accent:#ff99be;
+  --accent-soft:rgba(255,153,190,.12);
+  --gold:#ffd166;
+  --gold-ink:#ffd166;
+  --ok:#8ee1ba;
+  --good:#8ee1ba;
+  --danger:#ff8fa3;
+  --highlight:rgba(255,153,190,.24);
+  --cyan:#ff99be;
+  --purple:#ffd166;
+  --topbar-bg:#230d1aeb;
+  --topbar-border:#742f4f;
+  --hud-bg:rgba(38,15,28,.9);
+  --glow1:rgba(255,153,190,.09);
+  --glow2:rgba(255,209,102,.05);
+  --chalk-line:rgba(255,238,246,.10);
+  --chalk-text:rgba(255,238,246,.16);
+  --board-bg:#2c1220;
+  --board-edge:#1c0a12;
+  --board-grid:rgba(255,238,246,.10);
+  --board-axis:#f6dbe8;
+  --board-label:#f6dbe8;
+  --board-border:rgba(255,153,190,.5);
+  --card-bg:rgba(255,255,255,.045);
+  --chat-bg:linear-gradient(165deg,rgba(56,22,41,.94),rgba(38,15,29,.92));
+  --bubble-bg:rgba(255,255,255,.06);
+  --user-bubble:rgba(255,153,190,.12);
+  --user-line:rgba(255,153,190,.4);
+  --card-shadow:0 24px 60px rgba(0,0,0,.38);
+  --overlay-bg:rgba(20,6,13,.92);
+  --picker-overlay:rgba(20,6,13,.62);
+  /* بازرنگ‌سازی خودکار رنگ‌های خام تخته‌سبز برای این پالت */
+  --t-c-091f1aeb:rgba(30,12,21,.922);
+  --t-c-0a211b:#200e17;
+  --t-c-0a241e:#230e18;
+  --t-c-0b2b1f:#2a101d;
+  --t-c-0d2b23:#2a121e;
+  --t-c-0f2f27:#2e1421;
+  --t-c-0f352b:#341524;
+  --t-c-0f3a2e:#381527;
+  --t-c-13261f:#26171e;
+  --t-c-173f34:#3e1e2e;
+  --t-c-1a4a3b:#492235;
+  --t-c-2b1d00:#37061b;
+  --t-c-2b3a5c:#632c47;
+  --t-c-6b4a2f:#742f4f;
+  --t-c-8a9a8f:#a78194;
+  --t-c-8de5b8:#8ee1ba;
+  --t-c-9aa7b5:#c98aaa;
+  --t-c-a9ecc8:#aae8cb;
+  --t-c-bfd1c5:#dfb5ca;
+  --t-c-c8d6cb:#e1c1d1;
+  --t-c-c9f3de:#c8f1de;
+  --t-c-d9cfae:#fff2f8;
+  --t-c-f2a93b:#ea5399;
+  --t-c-f5f1e3:#fff3f8;
+  --t-c-f6c453:#f976ad;
+  --t-c-ffe08a:#ff99be;
+  --t-c-fffdf6:#fff3f8;
+  --t-rgba-10-36-29-82:rgba(35,14,24,.82);
+  --t-rgba-10-36-29-86:rgba(35,14,24,.86);
+  --t-rgba-10-36-29-88:rgba(35,14,24,.88);
+  --t-rgba-10-36-29-9:rgba(35,14,24,.9);
+  --t-rgba-10-36-29-98:rgba(35,14,24,.98);
+  --t-rgba-12-39-32-98:rgba(38,16,27,.98);
+  --t-rgba-122-74-10-25:rgba(55,6,27,.25);
+  --t-rgba-141-229-184-08:rgba(142,225,186,.08);
+  --t-rgba-141-229-184-1:rgba(142,225,186,.1);
+  --t-rgba-141-229-184-10:rgba(142,225,186,.1);
+  --t-rgba-141-229-184-12:rgba(142,225,186,.12);
+  --t-rgba-141-229-184-14:rgba(142,225,186,.14);
+  --t-rgba-141-229-184-15:rgba(142,225,186,.15);
+  --t-rgba-141-229-184-16:rgba(142,225,186,.16);
+  --t-rgba-141-229-184-18:rgba(142,225,186,.18);
+  --t-rgba-141-229-184-2:rgba(142,225,186,.2);
+  --t-rgba-141-229-184-28:rgba(142,225,186,.28);
+  --t-rgba-141-229-184-35:rgba(142,225,186,.35);
+  --t-rgba-141-229-184-45:rgba(142,225,186,.45);
+  --t-rgba-141-229-184-5:rgba(142,225,186,.5);
+  --t-rgba-141-229-184-55:rgba(142,225,186,.55);
+  --t-rgba-242-169-59-1:rgba(234,83,153,.1);
+  --t-rgba-242-169-59-14:rgba(234,83,153,.14);
+  --t-rgba-242-169-59-16:rgba(234,83,153,.16);
+  --t-rgba-242-169-59-22:rgba(234,83,153,.22);
+  --t-rgba-242-169-59-4:rgba(234,83,153,.4);
+  --t-rgba-242-169-59-45:rgba(234,83,153,.45);
+  --t-rgba-245-241-227-10:rgba(255,243,248,.1);
+  --t-rgba-245-241-227-15:rgba(255,243,248,.15);
+  --t-rgba-245-241-227-18:rgba(255,243,248,.18);
+  --t-rgba-245-241-227-2:rgba(255,243,248,.2);
+  --t-rgba-245-241-227-22:rgba(255,243,248,.22);
+  --t-rgba-245-241-227-25:rgba(255,243,248,.25);
+  --t-rgba-245-241-227-28:rgba(255,243,248,.28);
+  --t-rgba-245-241-227-32:rgba(255,243,248,.32);
+  --t-rgba-255-157-176-08:rgba(255,143,163,.08);
+  --t-rgba-255-157-176-1:rgba(255,143,163,.1);
+  --t-rgba-255-157-176-12:rgba(255,143,163,.12);
+  --t-rgba-255-157-176-14:rgba(255,143,163,.14);
+  --t-rgba-255-157-176-2:rgba(255,143,163,.2);
+  --t-rgba-255-157-176-35:rgba(255,143,163,.35);
+  --t-rgba-255-157-176-4:rgba(255,143,163,.4);
+  --t-rgba-255-157-176-45:rgba(255,143,163,.45);
+  --t-rgba-255-157-176-5:rgba(255,143,163,.5);
+  --t-rgba-255-224-138-075:rgba(255,153,190,.075);
+  --t-rgba-255-224-138-08:rgba(255,153,190,.08);
+  --t-rgba-255-224-138-1:rgba(255,153,190,.1);
+  --t-rgba-255-224-138-16:rgba(255,153,190,.16);
+  --t-rgba-255-224-138-18:rgba(255,153,190,.18);
+  --t-rgba-255-224-138-20:rgba(255,153,190,.2);
+  --t-rgba-255-224-138-35:rgba(255,153,190,.35);
+  --t-rgba-255-224-138-4:rgba(255,153,190,.4);
+  --t-rgba-255-224-138-5:rgba(255,153,190,.5);
+  --t-rgba-4-20-16-9:rgba(19,6,13,.9);
+  --t-rgba-43-58-92-25:rgba(99,44,71,.25);
+  --t-rgba-7-27-22-98:rgba(26,10,18,.98);
+  --t-rgba-8-28-22-68:rgba(27,11,19,.68);
+  --t-rgba-8-28-22-72:rgba(27,11,19,.72);
+  --t-rgba-8-28-22-8:rgba(27,11,19,.8);
+  --t-rgba-8-28-22-82:rgba(27,11,19,.82);
+  --t-rgba-8-28-22-98:rgba(27,11,19,.98);
+  --t-rgba-9-31-25-86:rgba(30,12,21,.86);
+  --t-rgba-9-33-27-88:rgba(32,13,22,.88);
+}
+
+/* تخته‌بنفش */
+html body[data-palette="purple"]{
+  --bg:#1f152d;
+  --bg-hi:#2d2041;
+  --bg-lo:#140c1d;
+  --panel:rgba(25,17,38,.78);
+  --panel2:rgba(255,255,255,.07);
+  --panel-2:rgba(255,255,255,.065);
+  --panel-a:rgba(38,26,58,.90);
+  --panel-b:rgba(24,16,38,.80);
+  --panel-solid:#221732;
+  --well:#1a1128;
+  --text:#f6f1ff;
+  --muted:#d0c0e3;
+  --line:rgba(242,234,255,.22);
+  --strong-line:rgba(242,234,255,.45);
+  --border:rgba(242,234,255,.22);
+  --border-color:rgba(242,234,255,.22);
+  --brand:#d49efa;
+  --brand-ink:#d49efa;
+  --brand-soft:rgba(212,158,250,.15);
+  --brand-shadow:rgba(0,0,0,.38);
+  --on-brand:#220836;
+  --accent:#d49efa;
+  --accent-soft:rgba(212,158,250,.12);
+  --gold:#ffd166;
+  --gold-ink:#ffd166;
+  --ok:#8ee1ba;
+  --good:#8ee1ba;
+  --danger:#ff9db0;
+  --highlight:rgba(212,158,250,.24);
+  --cyan:#d49efa;
+  --purple:#ffd166;
+  --topbar-bg:#160e22eb;
+  --topbar-border:#4d3371;
+  --hud-bg:rgba(25,17,38,.9);
+  --glow1:rgba(212,158,250,.09);
+  --glow2:rgba(255,209,102,.05);
+  --chalk-line:rgba(242,234,255,.10);
+  --chalk-text:rgba(242,234,255,.16);
+  --board-bg:#201531;
+  --board-edge:#130c1d;
+  --board-grid:rgba(242,234,255,.10);
+  --board-axis:#e7dcf4;
+  --board-label:#e7dcf4;
+  --board-border:rgba(212,158,250,.5);
+  --card-bg:rgba(255,255,255,.045);
+  --chat-bg:linear-gradient(165deg,rgba(38,26,58,.94),rgba(24,16,38,.92));
+  --bubble-bg:rgba(255,255,255,.06);
+  --user-bubble:rgba(212,158,250,.12);
+  --user-line:rgba(212,158,250,.4);
+  --card-shadow:0 24px 60px rgba(0,0,0,.38);
+  --overlay-bg:rgba(12,6,20,.92);
+  --picker-overlay:rgba(12,6,20,.62);
+  /* بازرنگ‌سازی خودکار رنگ‌های خام تخته‌سبز برای این پالت */
+  --t-c-091f1aeb:rgba(20,13,30,.922);
+  --t-c-0a211b:#150e20;
+  --t-c-0a241e:#170f22;
+  --t-c-0b2b1f:#1b1129;
+  --t-c-0d2b23:#1c1329;
+  --t-c-0f2f27:#1f152d;
+  --t-c-0f352b:#221632;
+  --t-c-0f3a2e:#241737;
+  --t-c-13261f:#1d1725;
+  --t-c-173f34:#2b1f3d;
+  --t-c-1a4a3b:#322347;
+  --t-c-2b1d00:#220836;
+  --t-c-2b3a5c:#432e61;
+  --t-c-6b4a2f:#4d3371;
+  --t-c-8a9a8f:#9380a9;
+  --t-c-8de5b8:#8ee1ba;
+  --t-c-9aa7b5:#a787cd;
+  --t-c-a9ecc8:#aae8cb;
+  --t-c-bfd1c5:#c9b4e1;
+  --t-c-c8d6cb:#d0c0e3;
+  --t-c-c9f3de:#c8f1de;
+  --t-c-d9cfae:#f6f1ff;
+  --t-c-f2a93b:#9e58e4;
+  --t-c-f5f1e3:#f7f3ff;
+  --t-c-f6c453:#bc7bf4;
+  --t-c-ffe08a:#d49efa;
+  --t-c-fffdf6:#f7f3ff;
+  --t-rgba-10-36-29-82:rgba(23,15,34,.82);
+  --t-rgba-10-36-29-86:rgba(23,15,34,.86);
+  --t-rgba-10-36-29-88:rgba(23,15,34,.88);
+  --t-rgba-10-36-29-9:rgba(23,15,34,.9);
+  --t-rgba-10-36-29-98:rgba(23,15,34,.98);
+  --t-rgba-12-39-32-98:rgba(25,17,37,.98);
+  --t-rgba-122-74-10-25:rgba(34,8,54,.25);
+  --t-rgba-141-229-184-08:rgba(142,225,186,.08);
+  --t-rgba-141-229-184-1:rgba(142,225,186,.1);
+  --t-rgba-141-229-184-10:rgba(142,225,186,.1);
+  --t-rgba-141-229-184-12:rgba(142,225,186,.12);
+  --t-rgba-141-229-184-14:rgba(142,225,186,.14);
+  --t-rgba-141-229-184-15:rgba(142,225,186,.15);
+  --t-rgba-141-229-184-16:rgba(142,225,186,.16);
+  --t-rgba-141-229-184-18:rgba(142,225,186,.18);
+  --t-rgba-141-229-184-2:rgba(142,225,186,.2);
+  --t-rgba-141-229-184-28:rgba(142,225,186,.28);
+  --t-rgba-141-229-184-35:rgba(142,225,186,.35);
+  --t-rgba-141-229-184-45:rgba(142,225,186,.45);
+  --t-rgba-141-229-184-5:rgba(142,225,186,.5);
+  --t-rgba-141-229-184-55:rgba(142,225,186,.55);
+  --t-rgba-242-169-59-1:rgba(158,88,228,.1);
+  --t-rgba-242-169-59-14:rgba(158,88,228,.14);
+  --t-rgba-242-169-59-16:rgba(158,88,228,.16);
+  --t-rgba-242-169-59-22:rgba(158,88,228,.22);
+  --t-rgba-242-169-59-4:rgba(158,88,228,.4);
+  --t-rgba-242-169-59-45:rgba(158,88,228,.45);
+  --t-rgba-245-241-227-10:rgba(247,243,255,.1);
+  --t-rgba-245-241-227-15:rgba(247,243,255,.15);
+  --t-rgba-245-241-227-18:rgba(247,243,255,.18);
+  --t-rgba-245-241-227-2:rgba(247,243,255,.2);
+  --t-rgba-245-241-227-22:rgba(247,243,255,.22);
+  --t-rgba-245-241-227-25:rgba(247,243,255,.25);
+  --t-rgba-245-241-227-28:rgba(247,243,255,.28);
+  --t-rgba-245-241-227-32:rgba(247,243,255,.32);
+  --t-rgba-255-224-138-075:rgba(212,158,250,.075);
+  --t-rgba-255-224-138-08:rgba(212,158,250,.08);
+  --t-rgba-255-224-138-1:rgba(212,158,250,.1);
+  --t-rgba-255-224-138-16:rgba(212,158,250,.16);
+  --t-rgba-255-224-138-18:rgba(212,158,250,.18);
+  --t-rgba-255-224-138-20:rgba(212,158,250,.2);
+  --t-rgba-255-224-138-35:rgba(212,158,250,.35);
+  --t-rgba-255-224-138-4:rgba(212,158,250,.4);
+  --t-rgba-255-224-138-5:rgba(212,158,250,.5);
+  --t-rgba-4-20-16-9:rgba(12,7,19,.9);
+  --t-rgba-43-58-92-25:rgba(67,46,97,.25);
+  --t-rgba-7-27-22-98:rgba(17,11,26,.98);
+  --t-rgba-8-28-22-68:rgba(18,12,27,.68);
+  --t-rgba-8-28-22-72:rgba(18,12,27,.72);
+  --t-rgba-8-28-22-8:rgba(18,12,27,.8);
+  --t-rgba-8-28-22-82:rgba(18,12,27,.82);
+  --t-rgba-8-28-22-98:rgba(18,12,27,.98);
+  --t-rgba-9-31-25-86:rgba(20,13,30,.86);
+  --t-rgba-9-33-27-88:rgba(21,13,31,.88);
+}
+
+/* تخته‌کهربایی */
+html body[data-palette="gold"]{
+  --bg:#2b2012;
+  --bg-hi:#3c2f1b;
+  --bg-lo:#1a120a;
+  --panel:rgba(33,24,13,.78);
+  --panel2:rgba(255,255,255,.07);
+  --panel-2:rgba(255,255,255,.065);
+  --panel-a:rgba(48,36,20,.90);
+  --panel-b:rgba(30,22,12,.80);
+  --panel-solid:#2a2011;
+  --well:#20170c;
+  --text:#fff7e3;
+  --muted:#ded2ba;
+  --line:rgba(255,246,224,.22);
+  --strong-line:rgba(255,246,224,.45);
+  --border:rgba(255,246,224,.22);
+  --border-color:rgba(255,246,224,.22);
+  --brand:#fbcf56;
+  --brand-ink:#fbcf56;
+  --brand-soft:rgba(251,207,86,.15);
+  --brand-shadow:rgba(0,0,0,.4);
+  --on-brand:#2f1e04;
+  --accent:#fbcf56;
+  --accent-soft:rgba(251,207,86,.12);
+  --gold:#ffd166;
+  --gold-ink:#ffd166;
+  --ok:#9ad78e;
+  --good:#9ad78e;
+  --danger:#ff9d9d;
+  --highlight:rgba(251,207,86,.26);
+  --cyan:#fbcf56;
+  --purple:#ffd166;
+  --topbar-bg:#1d1409eb;
+  --topbar-border:#6e512b;
+  --hud-bg:rgba(33,24,13,.9);
+  --glow1:rgba(251,207,86,.08);
+  --glow2:rgba(241,158,34,.06);
+  --chalk-line:rgba(255,246,224,.10);
+  --chalk-text:rgba(255,246,224,.16);
+  --board-bg:#2a1f11;
+  --board-edge:#1b1309;
+  --board-grid:rgba(255,246,224,.10);
+  --board-axis:#ecdab8;
+  --board-label:#ecdab8;
+  --board-border:rgba(251,207,86,.5);
+  --card-bg:rgba(255,255,255,.045);
+  --chat-bg:linear-gradient(165deg,rgba(48,36,20,.94),rgba(30,22,12,.92));
+  --bubble-bg:rgba(255,255,255,.06);
+  --user-bubble:rgba(251,207,86,.11);
+  --user-line:rgba(251,207,86,.38);
+  --card-shadow:0 24px 60px rgba(0,0,0,.4);
+  --overlay-bg:rgba(16,10,4,.92);
+  --picker-overlay:rgba(16,10,4,.62);
+  /* بازرنگ‌سازی خودکار رنگ‌های خام تخته‌سبز برای این پالت */
+  --t-c-091f1aeb:rgba(28,21,11,.922);
+  --t-c-0a211b:#1e160c;
+  --t-c-0a241e:#21180c;
+  --t-c-0b2b1f:#271c0e;
+  --t-c-0d2b23:#271d10;
+  --t-c-0f2f27:#2b2012;
+  --t-c-0f352b:#302313;
+  --t-c-0f3a2e:#352613;
+  --t-c-13261f:#231d15;
+  --t-c-173f34:#3a2c1b;
+  --t-c-1a4a3b:#44341e;
+  --t-c-2b1d00:#2f1e04;
+  --t-c-2b3a5c:#5d4628;
+  --t-c-6b4a2f:#6e512b;
+  --t-c-8a9a8f:#a3967b;
+  --t-c-8de5b8:#9ad78e;
+  --t-c-9aa7b5:#c6b083;
+  --t-c-a9ecc8:#b1e0a8;
+  --t-c-bfd1c5:#dccdae;
+  --t-c-c8d6cb:#ded2ba;
+  --t-c-c9f3de:#cbeac5;
+  --t-c-d9cfae:#fff7e3;
+  --t-c-f2a93b:#f19e22;
+  --t-c-f5f1e3:#fffaf0;
+  --t-c-f6c453:#fabd42;
+  --t-c-ffe08a:#fbcf56;
+  --t-c-fffdf6:#fffaf0;
+  --t-rgba-10-36-29-82:rgba(33,24,12,.82);
+  --t-rgba-10-36-29-86:rgba(33,24,12,.86);
+  --t-rgba-10-36-29-88:rgba(33,24,12,.88);
+  --t-rgba-10-36-29-9:rgba(33,24,12,.9);
+  --t-rgba-10-36-29-98:rgba(33,24,12,.98);
+  --t-rgba-12-39-32-98:rgba(36,26,15,.98);
+  --t-rgba-122-74-10-25:rgba(47,30,4,.25);
+  --t-rgba-141-229-184-08:rgba(154,215,142,.08);
+  --t-rgba-141-229-184-1:rgba(154,215,142,.1);
+  --t-rgba-141-229-184-10:rgba(154,215,142,.1);
+  --t-rgba-141-229-184-12:rgba(154,215,142,.12);
+  --t-rgba-141-229-184-14:rgba(154,215,142,.14);
+  --t-rgba-141-229-184-15:rgba(154,215,142,.15);
+  --t-rgba-141-229-184-16:rgba(154,215,142,.16);
+  --t-rgba-141-229-184-18:rgba(154,215,142,.18);
+  --t-rgba-141-229-184-2:rgba(154,215,142,.2);
+  --t-rgba-141-229-184-28:rgba(154,215,142,.28);
+  --t-rgba-141-229-184-35:rgba(154,215,142,.35);
+  --t-rgba-141-229-184-45:rgba(154,215,142,.45);
+  --t-rgba-141-229-184-5:rgba(154,215,142,.5);
+  --t-rgba-141-229-184-55:rgba(154,215,142,.55);
+  --t-rgba-242-169-59-1:rgba(241,158,34,.1);
+  --t-rgba-242-169-59-14:rgba(241,158,34,.14);
+  --t-rgba-242-169-59-16:rgba(241,158,34,.16);
+  --t-rgba-242-169-59-22:rgba(241,158,34,.22);
+  --t-rgba-242-169-59-4:rgba(241,158,34,.4);
+  --t-rgba-242-169-59-45:rgba(241,158,34,.45);
+  --t-rgba-245-241-227-10:rgba(255,250,240,.1);
+  --t-rgba-245-241-227-15:rgba(255,250,240,.15);
+  --t-rgba-245-241-227-18:rgba(255,250,240,.18);
+  --t-rgba-245-241-227-2:rgba(255,250,240,.2);
+  --t-rgba-245-241-227-22:rgba(255,250,240,.22);
+  --t-rgba-245-241-227-25:rgba(255,250,240,.25);
+  --t-rgba-245-241-227-28:rgba(255,250,240,.28);
+  --t-rgba-245-241-227-32:rgba(255,250,240,.32);
+  --t-rgba-255-157-176-08:rgba(255,157,157,.08);
+  --t-rgba-255-157-176-1:rgba(255,157,157,.1);
+  --t-rgba-255-157-176-12:rgba(255,157,157,.12);
+  --t-rgba-255-157-176-14:rgba(255,157,157,.14);
+  --t-rgba-255-157-176-2:rgba(255,157,157,.2);
+  --t-rgba-255-157-176-35:rgba(255,157,157,.35);
+  --t-rgba-255-157-176-4:rgba(255,157,157,.4);
+  --t-rgba-255-157-176-45:rgba(255,157,157,.45);
+  --t-rgba-255-157-176-5:rgba(255,157,157,.5);
+  --t-rgba-255-224-138-075:rgba(251,207,86,.075);
+  --t-rgba-255-224-138-08:rgba(251,207,86,.08);
+  --t-rgba-255-224-138-1:rgba(251,207,86,.1);
+  --t-rgba-255-224-138-16:rgba(251,207,86,.16);
+  --t-rgba-255-224-138-18:rgba(251,207,86,.18);
+  --t-rgba-255-224-138-20:rgba(251,207,86,.2);
+  --t-rgba-255-224-138-35:rgba(251,207,86,.35);
+  --t-rgba-255-224-138-4:rgba(251,207,86,.4);
+  --t-rgba-255-224-138-5:rgba(251,207,86,.5);
+  --t-rgba-4-20-16-9:rgba(18,13,6,.9);
+  --t-rgba-43-58-92-25:rgba(93,70,40,.25);
+  --t-rgba-7-27-22-98:rgba(25,18,9,.98);
+  --t-rgba-8-28-22-68:rgba(26,19,10,.68);
+  --t-rgba-8-28-22-72:rgba(26,19,10,.72);
+  --t-rgba-8-28-22-8:rgba(26,19,10,.8);
+  --t-rgba-8-28-22-82:rgba(26,19,10,.82);
+  --t-rgba-8-28-22-98:rgba(26,19,10,.98);
+  --t-rgba-9-31-25-86:rgba(28,21,11,.86);
+  --t-rgba-9-33-27-88:rgba(30,22,11,.88);
+}
+
+/* دفتر مشقی */
+html body[data-palette="paper"]{
+  --bg:#fbf6e9;
+  --bg-hi:#fffdf6;
+  --bg-lo:#f4ecda;
+  --panel:#fffdf6;
+  --panel2:#f5f0e2;
+  --panel-2:#f5f0e2;
+  --panel-a:#fffdf7;
+  --panel-b:#fdf8ec;
+  --panel-solid:#fffdf6;
+  --well:#fbf7ec;
+  --text:#1f2a44;
+  --muted:#5c6780;
+  --line:rgba(42,58,95,.17);
+  --strong-line:#2b3a5c;
+  --border:rgba(42,58,95,.17);
+  --border-color:rgba(42,58,95,.17);
+  --brand:#2f5fd0;
+  --brand-ink:#1f47a8;
+  --brand-soft:rgba(47,95,208,.09);
+  --brand-shadow:rgba(31,71,168,.28);
+  --on-brand:#ffffff;
+  --accent:#2f5fd0;
+  --accent-soft:rgba(47,95,208,.09);
+  --gold:#f2a93b;
+  --gold-ink:#9a5b00;
+  --ok:#23896a;
+  --good:#23896a;
+  --danger:#c43d58;
+  --highlight:rgba(255,209,74,.72);
+  --cyan:#2f5fd0;
+  --purple:#b45309;
+  --topbar-bg:#fffcf4fa;
+  --topbar-border:rgba(42,58,95,.17);
+  --hud-bg:#fffdf6;
+  --glow1:rgba(255,255,255,0);
+  --glow2:rgba(242,169,59,.16);
+  --chalk-line:rgba(47,95,208,.10);
+  --chalk-text:rgba(47,95,208,.16);
+  --board-bg:#fffdf6;
+  --board-edge:#e9e0cc;
+  --board-grid:rgba(47,95,208,.14);
+  --board-axis:#2b3a5c;
+  --board-label:#2b3a5c;
+  --board-border:rgba(47,95,208,.4);
+  --card-bg:#fffdf6;
+  --chat-bg:#fffdf6;
+  --bubble-bg:#ffffff;
+  --user-bubble:#fff6df;
+  --user-line:rgba(242,169,59,.6);
+  --card-shadow:0 22px 50px rgba(80,66,35,.13);
+  --overlay-bg:rgba(43,36,22,.55);
+  --picker-overlay:rgba(43,36,22,.45);
+}
+
+/* پس‌زمینهٔ همهٔ پالت‌های تیره (صفحه‌های اصلی و SAM AI) */
+html body:not(.day){
+  background-color:var(--bg) !important;
+  background-image:
+    radial-gradient(ellipse at 18% 0%,var(--glow1),transparent 46%),
+    radial-gradient(ellipse at 92% 75%,var(--glow2),transparent 42%),
+    linear-gradient(155deg,var(--bg-hi) 0%,var(--bg) 48%,var(--bg-lo) 100%) !important;
+  background-attachment:fixed !important;
+}
+
+/* ---------- ۲) هم‌رنگ‌سازی صفحهٔ SAM AI با پالت‌ها ---------- */
+html body.ai-page:not(.day) .ai-topbar{
+  background:var(--topbar-bg) !important;
+  border-bottom-color:var(--topbar-border) !important;
+}
+html body.ai-page .ai-stars{ color:var(--chalk-text) !important; }
+html body.ai-page:not(.day) .hero{
+  background:linear-gradient(160deg,var(--panel-a),var(--panel-b)) !important;
+  border-color:var(--line) !important;
+  box-shadow:var(--card-shadow),inset 0 0 0 1px rgba(255,255,255,.03) !important;
+}
+html body.ai-page:not(.day) .chat-card{
+  border-color:var(--line) !important;
+  box-shadow:var(--card-shadow),inset 0 0 0 1px rgba(255,255,255,.025) !important;
+}
+html body.ai-page:not(.day) .hero .orb{ box-shadow:3px 4px 0 rgba(0,0,0,.22) !important; }
+html body.ai-page:not(.day) .hero-greeting{ background:var(--accent-soft) !important; }
+
+/* HUD و حباب پیشرفت روی صفحهٔ SAM AI */
+html body.ai-page .ai-topbar .sam-hud{
+  background:var(--hud-bg) !important; border:1.5px solid var(--line) !important;
+  color:var(--text) !important; border-radius:14px !important; box-shadow:2px 3px 0 rgba(0,0,0,.25) !important;
+}
+html body.ai-page .ai-topbar .sam-hud:hover{ border-color:var(--brand) !important; }
+html body.ai-page .ai-topbar .sam-hud-name{ color:var(--text) !important; }
+html body.ai-page .ai-topbar .sam-hud-meta{ color:var(--muted) !important; }
+html body.ai-page .ai-topbar .sam-hud-xp{ color:var(--brand) !important; }
+html body.ai-page .ai-topbar .sam-hud-ring{ background:conic-gradient(from 210deg,var(--brand) var(--hud-p,0%),var(--line) 0) !important; }
+html body.ai-page .ai-topbar .sam-hud-ring::before{ background:var(--panel-solid) !important; }
+html body.ai-page .ai-topbar .sam-hud-ring span{ color:var(--brand) !important; }
+html body.ai-page .ai-topbar .sam-hud-bar{ background:var(--line) !important; }
+html body.ai-page .ai-topbar .sam-hud-bar span{ background:linear-gradient(90deg,var(--brand),var(--gold)) !important; }
+html body.ai-page .sam-hud-pop{
+  background:var(--panel-solid) !important; color:var(--text) !important;
+  border:1.5px solid var(--line) !important; border-radius:18px !important;
+  box-shadow:0 22px 55px rgba(0,0,0,.45) !important;
+}
+html body.ai-page .sam-hud-pop-rank,
+html body.ai-page .sam-hud-pop-xp,
+html body.ai-page .sam-hud-pop-next{ color:var(--muted) !important; }
+html body.ai-page .sam-hud-pop-xp b{ color:var(--brand) !important; }
+html body.ai-page .sam-hud-pop-bar{ background:var(--line) !important; }
+html body.ai-page .sam-hud-pop-bar span{ background:linear-gradient(90deg,var(--brand),var(--gold)) !important; }
+html body.ai-page .sam-hud-pop-next{ background:var(--brand-soft) !important; border:1px dashed var(--line) !important; }
+html body.ai-page .sam-hud-pop-avatar{ background:var(--brand) !important; color:var(--on-brand) !important; }
+html body.ai-page .sam-hud-pop-close{ color:var(--muted) !important; }
+html body.ai-page .sam-hud-pop-actions button{ background:var(--panel2) !important; color:var(--text) !important; border:1.5px solid var(--line) !important; }
+html body.ai-page .sam-hud-pop-actions button.sam-pop-main{ background:var(--brand) !important; color:var(--on-brand) !important; border-color:transparent !important; }
+
+/* ویجت معمای روز روی صفحهٔ SAM AI */
+html body.ai-page .sam-riddle-chip{
+  background:var(--panel-solid) !important; border:1.5px solid var(--brand) !important; color:var(--text) !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.4) !important; border-radius:999px !important;
+}
+html body.ai-page .sam-riddle-chip .sam-riddle-xp{ background:var(--brand) !important; color:var(--on-brand) !important; }
+html body.ai-page .sam-riddle-chip .sam-riddle-pulse{ background:var(--brand) !important; }
+html body.ai-page .sam-riddle-chip.done{ border-color:var(--ok) !important; }
+html body.ai-page .sam-riddle-chip.done .sam-riddle-xp{ background:var(--ok) !important; color:#0b2b1f !important; }
+html body.ai-page .sam-riddle-tag{ color:var(--on-brand) !important; background:var(--brand) !important; border:1px solid var(--line); }
+html body.ai-page .sam-riddle-day{ color:var(--muted) !important; }
+html body.ai-page .sam-riddle-q{ color:var(--text) !important; background:var(--panel2) !important; border:1.5px dashed var(--line) !important; border-radius:16px !important; }
+html body.ai-page .sam-riddle-opt{ background:var(--panel2) !important; border:1.5px solid var(--line) !important; color:var(--text) !important; border-radius:14px !important; }
+html body.ai-page .sam-riddle-opt b{ background:var(--panel-solid) !important; color:var(--muted) !important; border:1px solid var(--line); }
+html body.ai-page .sam-riddle-opt:hover:not(:disabled){ border-color:var(--brand) !important; background:var(--panel-solid) !important; }
+html body.ai-page .sam-riddle-opt.selected{ border-color:var(--brand) !important; background:var(--brand-soft) !important; box-shadow:0 0 0 2px var(--brand-soft) !important; }
+html body.ai-page .sam-riddle-opt.selected b{ background:var(--brand) !important; color:var(--on-brand) !important; }
+html body.ai-page .sam-riddle-opt.right{ border-color:var(--ok) !important; background:rgba(141,229,184,.14) !important; }
+html body.ai-page .sam-riddle-opt.right b{ background:var(--ok) !important; color:#0b2b1f !important; }
+html body.ai-page .sam-riddle-opt.wrong{ border-color:var(--danger) !important; background:rgba(255,157,176,.12) !important; }
+html body.ai-page .sam-riddle-opt.wrong b{ background:var(--danger) !important; color:#3a0a14 !important; }
+html body.ai-page .sam-riddle-result{ background:var(--panel2) !important; border:1.5px solid var(--line) !important; color:var(--text) !important; }
+html body.ai-page .sam-riddle-result.good{ border-color:var(--ok) !important; background:rgba(141,229,184,.1) !important; }
+html body.ai-page .sam-riddle-result.bad{ border-color:var(--danger) !important; background:rgba(255,157,176,.08) !important; }
+html body.ai-page .sam-riddle-result strong{ color:var(--text) !important; }
+html body.ai-page .sam-riddle-result.good strong{ color:var(--ok) !important; }
+html body.ai-page .sam-riddle-result.bad strong{ color:var(--danger) !important; }
+html body.ai-page .sam-riddle-result .sam-riddle-why{ color:var(--text) !important; }
+html body.ai-page .sam-riddle-result .sam-riddle-next{ color:var(--muted) !important; }
+
+/* جشن ارتقای سطح روی صفحهٔ SAM AI */
+html body.ai-page .sam-levelup{ background:radial-gradient(circle at 50% 42%,var(--brand-soft),var(--overlay-bg) 62%) !important; }
+html body.ai-page .sam-levelup-card{
+  background:linear-gradient(170deg,var(--panel-a),var(--panel-b)) !important; color:var(--text) !important;
+  border:1.5px solid var(--brand) !important; border-radius:26px !important; box-shadow:0 30px 90px rgba(0,0,0,.55) !important;
+}
+html body.ai-page .sam-levelup-kicker{ color:var(--gold-ink) !important; }
+html body.ai-page .sam-levelup-badge{ background:conic-gradient(from 0deg,var(--brand),var(--gold),var(--brand),var(--ok),var(--brand)) !important; box-shadow:0 0 40px var(--brand-soft) !important; }
+html body.ai-page .sam-levelup-badge::before{ background:var(--panel-solid) !important; }
+html body.ai-page .sam-levelup-badge small{ color:var(--muted) !important; }
+html body.ai-page .sam-levelup-badge strong{ color:var(--brand) !important; text-shadow:none !important; }
+html body.ai-page .sam-levelup-card h2{ color:var(--text) !important; background:none !important; -webkit-text-fill-color:currentColor !important; }
+html body.ai-page .sam-levelup-rank{ color:var(--muted) !important; }
+html body.ai-page .sam-levelup-unlock{ background:var(--panel2) !important; border:1.5px solid var(--line) !important; border-radius:14px !important; }
+html body.ai-page .sam-levelup-unlock i{ background:var(--panel-solid) !important; border-radius:11px; }
+html body.ai-page .sam-levelup-unlock b{ color:var(--text) !important; }
+html body.ai-page .sam-levelup-unlock span{ color:var(--muted) !important; }
+html body.ai-page .sam-levelup-unlock em{ color:var(--gold-ink) !important; background:var(--brand-soft) !important; border:1px solid var(--line) !important; }
+
+/* مودال‌ها و امکانات بازشده روی صفحهٔ SAM AI */
+html body.ai-page .sam-modal{
+  background:linear-gradient(160deg,var(--panel-a),var(--panel-b)) !important; color:var(--text) !important;
+  border:1.5px solid var(--line) !important; border-radius:24px !important; box-shadow:0 30px 80px rgba(0,0,0,.5) !important;
+}
+html body.ai-page .sam-modal h2{ color:var(--text) !important; }
+html body.ai-page .sam-modal p{ color:var(--muted) !important; }
+html body.ai-page .sam-modal-x{ background:var(--panel2) !important; border:1.5px solid var(--line) !important; color:var(--muted) !important; border-radius:11px !important; }
+html body.ai-page .sam-modal-x:hover{ color:var(--danger) !important; border-color:var(--danger) !important; background:transparent !important; }
+html body.ai-page .sam-name-emoji{ background:var(--brand-soft) !important; border:2px solid var(--brand) !important; color:var(--brand) !important; border-radius:16px !important; }
+html body.ai-page .sam-field label{ color:var(--muted) !important; }
+html body.ai-page .sam-field input,
+html body.ai-page .sam-field select,
+html body.ai-page .sam-field textarea{ background:var(--panel-solid) !important; border:1.5px solid var(--line) !important; color:var(--text) !important; }
+html body.ai-page .sam-hint{ color:var(--muted) !important; }
+html body.ai-page .sam-btn{ display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:12px !important; padding:10px 16px !important; font-family:inherit; font-weight:800; font-size:.88rem; cursor:pointer; line-height:1.5; border:1.5px solid var(--line) !important; background:var(--panel2) !important; color:var(--text) !important; box-shadow:none !important; }
+html body.ai-page .sam-btn:hover{ border-color:var(--brand) !important; }
+html body.ai-page .sam-btn.primary{ background:var(--brand) !important; color:var(--on-brand) !important; border-color:transparent !important; box-shadow:3px 3px 0 var(--brand-shadow) !important; }
+html body.ai-page .sam-btn.gold{ background:var(--gold) !important; color:#2b1d00 !important; border-color:transparent !important; }
+html body.ai-page .sam-btn.danger{ background:transparent !important; border-color:rgba(255,157,176,.5) !important; color:var(--danger) !important; }
+html body.ai-page .sam-btn.ghost{ background:transparent !important; border-color:var(--line) !important; color:var(--text) !important; }
+html body.ai-page .sam-tool-head{ background:var(--panel2) !important; border-bottom:1.5px dashed var(--line) !important; color:var(--text); }
+html body.ai-page .sam-tool-head-text h2{ color:var(--text) !important; }
+html body.ai-page .sam-tool-head-text p{ color:var(--muted) !important; }
+html body.ai-page .sam-tool-body{ color:var(--text); }
+html body.ai-page .sam-tool-foot{ border-top:1.5px dashed var(--line) !important; color:var(--muted); }
+html body.ai-page .sam-tool-foot b{ color:var(--brand) !important; }
+html body.ai-page .xt-tab{ border:1.5px solid var(--line) !important; background:var(--panel2) !important; color:var(--text) !important; border-radius:10px !important; }
+html body.ai-page .xt-tab.active{ background:var(--brand) !important; color:var(--on-brand) !important; border-color:transparent !important; }
+html body.ai-page .xt-out,
+html body.ai-page .xt-box,
+html body.ai-page .xt-row,
+html body.ai-page .xt-bank button,
+html body.ai-page .xt-pomo{ background:var(--panel2) !important; border:1.5px solid var(--line) !important; color:var(--text) !important; }
+html body.ai-page .xt-out.good{ border-color:var(--ok) !important; }
+html body.ai-page .xt-out.bad{ border-color:var(--danger) !important; }
+html body.ai-page .xt-out h4,
+html body.ai-page .xt-out .xt-big,
+html body.ai-page .xt-step b,
+html body.ai-page .xt-timer,
+html body.ai-page .xt-flash strong,
+html body.ai-page .xt-cardnum .xt-cardxp{ color:var(--brand) !important; }
+html body.ai-page .xt-kv div{ background:var(--panel-solid) !important; border:1px solid var(--line) !important; }
+html body.ai-page .xt-kv small,
+html body.ai-page .xt-note,
+html body.ai-page .xt-cardnum small{ color:var(--muted) !important; }
+html body.ai-page .xt-kv b,
+html body.ai-page .xt-formula strong{ color:var(--text) !important; }
+html body.ai-page .xt-formula code,
+html body.ai-page .xt-formula small,
+html body.ai-page .xt-opt b,
+html body.ai-page .xt-bank button b{ color:var(--brand) !important; }
+html body.ai-page .xt-formula{ border-bottom:1px dashed var(--line) !important; }
+html body.ai-page .xt-opt{ background:var(--panel2) !important; border:1.5px solid var(--line) !important; color:var(--text) !important; }
+html body.ai-page .xt-opt:hover{ border-color:var(--brand) !important; }
+html body.ai-page .xt-opt.selected{ border-color:var(--gold) !important; background:rgba(242,169,59,.1) !important; }
+html body.ai-page .xt-canvas-wrap{ background:var(--well) !important; border:1.5px solid var(--line) !important; }
+html body.ai-page .xt-cardnum{ background:var(--panel-solid) !important; border:1.5px solid var(--line); }
+html body.ai-page .xt-cardnum .xt-cardname{ color:var(--text) !important; }
+html body.ai-page .xt-cardnum .xt-cardrank{ color:var(--brand) !important; }
+html body.ai-page .xt-flash{ background:var(--panel2) !important; border:1.5px solid var(--line); }
+html body.ai-page .xt-progress{ background:var(--line) !important; }
+html body.ai-page .xt-progress span{ background:linear-gradient(90deg,var(--brand),var(--gold)) !important; }
+html body.ai-page .xt-pomo-ring{ background:radial-gradient(circle at center,var(--panel-solid) 58%,transparent 59%),conic-gradient(var(--brand) var(--p),var(--line) 0) !important; box-shadow:none !important; }
+html body.ai-page .xt-pomo-ring.break{ background:radial-gradient(circle at center,var(--panel-solid) 58%,transparent 59%),conic-gradient(var(--ok) var(--p),var(--line) 0) !important; }
+html body.ai-page .xt-pomo-ring small{ color:var(--muted) !important; }
+html body.ai-page .xt-table th{ background:var(--panel2) !important; color:var(--muted) !important; }
+html body.ai-page .xt-table td{ color:var(--text) !important; border-bottom:1px solid var(--line) !important; }
+html body.ai-page .xt-badge{ background:rgba(141,229,184,.14) !important; color:var(--ok) !important; border-color:rgba(141,229,184,.35) !important; }
+html body.ai-page .xt-badge.warn{ background:var(--brand-soft) !important; color:var(--brand) !important; border-color:var(--line) !important; }
+html body.ai-page .xt-empty{ color:var(--muted) !important; border:1.5px dashed var(--line) !important; }
+html body.ai-page .xt-check{ color:var(--text) !important; }
+
+/* ---------- ۳) پنجرهٔ انتخاب رنگ میز مطالعه ---------- */
+.sam-theme-overlay{
+  position:fixed; inset:0; z-index:10060; display:grid; place-items:center;
+  padding:22px; direction:rtl; font-family:Vazirmatn,Tahoma,sans-serif;
+  background:var(--picker-overlay,rgba(4,18,14,.58));
+  -webkit-backdrop-filter:blur(9px) saturate(1.05); backdrop-filter:blur(9px) saturate(1.05);
+  opacity:0; transition:opacity .2s ease;
+}
+.sam-theme-overlay.open{ opacity:1; }
+.sam-theme-overlay[hidden]{ display:none !important; }
+body.sam-theme-open{ overflow:hidden !important; }
+
+.sam-theme-card{
+  position:relative; width:min(780px,100%); max-height:min(94vh,860px); overflow:auto;
+  padding:22px 22px 18px; border-radius:28px; color:var(--text);
+  background:
+    radial-gradient(ellipse at 92% -10%,var(--brand-soft),transparent 46%),
+    linear-gradient(160deg,var(--panel-a),var(--panel-b));
+  border:1.5px solid var(--line);
+  box-shadow:0 34px 100px rgba(0,0,0,.5),0 8px 0 var(--brand-shadow),inset 0 0 0 1px rgba(255,255,255,.04);
+  transform:translateY(16px) scale(.985); transition:transform .22s cubic-bezier(.2,.85,.3,1.05);
+  scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+}
+.sam-theme-overlay.open .sam-theme-card{ transform:none; }
+.sam-theme-card::-webkit-scrollbar{ width:8px; }
+.sam-theme-card::-webkit-scrollbar-thumb{ background:var(--line); border-radius:99px; }
+
+.sam-theme-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.sam-theme-head-text{ min-width:0; }
+.sam-theme-kicker{
+  display:inline-flex; align-items:center; gap:6px; margin:0 0 6px; padding:4px 11px;
+  border-radius:99px; border:1.5px dashed var(--brand); background:var(--brand-soft);
+  color:var(--brand); font-size:.7rem; font-weight:800; line-height:1.7;
+}
+.sam-theme-kicker svg{ width:14px; height:14px; }
+.sam-theme-card h2{ margin:2px 0 5px; color:var(--text); font-size:1.4rem; font-weight:900; line-height:1.55; letter-spacing:-.01em; }
+.sam-theme-card .sam-theme-sub{ margin:0; color:var(--muted); font-size:.81rem; line-height:1.95; max-width:52ch; }
+.sam-theme-close{
+  flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center;
+  border-radius:12px; border:1.5px solid var(--line); background:var(--panel2);
+  color:var(--muted); font-family:inherit; font-size:1.05rem; line-height:1; cursor:pointer;
+  transition:color .16s ease,border-color .16s ease,transform .16s ease,background .16s ease;
+}
+.sam-theme-close:hover{ color:var(--danger); border-color:var(--danger); background:transparent; transform:rotate(7deg); }
+.sam-theme-close:focus-visible,.sam-theme-option:focus-visible,.sam-theme-done:focus-visible{ outline:2.5px solid var(--brand); outline-offset:2px; }
+
+.sam-theme-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:8px; }
+.sam-theme-option{
+  position:relative; display:flex; flex-direction:column; gap:9px; padding:10px;
+  border:1.5px solid var(--line); border-radius:19px; background:var(--panel2);
+  color:var(--text); font-family:inherit; text-align:right; cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  animation:samThemePop .42s cubic-bezier(.2,.9,.3,1.12) both;
+}
+.sam-theme-option:nth-child(1){ animation-delay:.03s; }
+.sam-theme-option:nth-child(2){ animation-delay:.07s; }
+.sam-theme-option:nth-child(3){ animation-delay:.11s; }
+.sam-theme-option:nth-child(4){ animation-delay:.15s; }
+.sam-theme-option:nth-child(5){ animation-delay:.19s; }
+.sam-theme-option:nth-child(6){ animation-delay:.23s; }
+@keyframes samThemePop{ from{ opacity:0; transform:translateY(12px) scale(.97); } to{ opacity:1; transform:none; } }
+.sam-theme-option:hover{
+  transform:translateY(-3px); border-color:var(--brand); background:var(--panel-solid);
+  box-shadow:0 12px 26px rgba(0,0,0,.2),3px 4px 0 var(--brand-soft);
+}
+.sam-theme-option:active{ transform:translateY(-1px) scale(.995); }
+.sam-theme-option[aria-checked="true"]{
+  border-color:var(--brand); background:var(--panel-solid);
+  box-shadow:0 0 0 3px var(--brand-soft),3px 5px 0 var(--brand-soft);
+}
+
+/* پیش‌نمایش مینیاتوری میز مطالعه برای هر پالت */
+.sam-theme-preview{
+  position:relative; display:block; height:88px; border-radius:13px; overflow:hidden;
+  background-color:var(--p-bg);
+  background-image:
+    linear-gradient(var(--p-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--p-line) 1px,transparent 1px);
+  background-size:16px 16px; background-position:center;
+  border:1px solid var(--p-line);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 -22px 28px rgba(0,0,0,.12);
+  transition:filter .2s ease;
+}
+.stp-bar{
+  position:absolute; inset:0 0 auto 0; height:20px; display:flex; align-items:center; gap:4px;
+  padding:0 8px; background:var(--p-panel); border-bottom:1px solid var(--p-line);
+}
+.stp-bar i{ width:5px; height:5px; border-radius:50%; background:var(--p-text); opacity:.42; }
+.stp-bar i:nth-child(1){ width:15px; height:5px; border-radius:99px; background:var(--p-accent); opacity:1; }
+.stp-bar i:nth-child(2){ background:var(--p-ok); opacity:.95; }
+.stp-bar i:nth-child(3){ background:var(--p-danger); opacity:.85; }
+.stp-bar b{ margin-inline-start:auto; width:24px; height:6px; border-radius:99px; background:var(--p-accent); opacity:.9; }
+.stp-board{
+  position:absolute; inset:26px 8px 8px 8px; display:flex; align-items:flex-start; gap:8px;
+}
+.stp-formula{
+  flex:0 0 auto; display:grid; place-items:center; min-width:34px; height:34px; padding:0 7px;
+  border-radius:11px; background:var(--p-accent); color:var(--p-ink);
+  font-family:"Cambria Math",Georgia,"Times New Roman",serif; font-size:1.08rem; font-weight:900; line-height:1;
+  transform:rotate(-6deg); box-shadow:2px 3px 0 rgba(0,0,0,.2); border:1px solid rgba(0,0,0,.1);
+  transition:transform .22s cubic-bezier(.2,.9,.3,1.3);
+}
+.sam-theme-option:hover .stp-formula{ transform:rotate(3deg) scale(1.08); }
+.sam-theme-option[aria-checked="true"] .stp-formula{ transform:rotate(0) scale(1.05); }
+.stp-lines{ flex:1; display:flex; flex-direction:column; gap:5px; min-width:0; padding-top:2px; padding-inline-end:38px; }
+.stp-lines i{ display:block; height:5px; border-radius:99px; background:var(--p-panel); border:1px solid var(--p-line); opacity:.92; }
+.stp-lines i:nth-child(1){ width:92%; }
+.stp-lines i:nth-child(2){ width:70%; }
+.stp-lines i:nth-child(3){ width:52%; background:var(--p-accent); border-color:transparent; opacity:.9; }
+.stp-chip{
+  position:absolute; inset-inline-end:7px; bottom:7px; padding:1px 7px; border-radius:99px;
+  background:var(--p-panel); color:var(--p-accent); border:1px solid var(--p-accent);
+  font-size:.58rem; font-weight:900; line-height:1.75; box-shadow:1px 2px 0 rgba(0,0,0,.16);
+  letter-spacing:.02em;
+}
+
+.sam-theme-option-text{ display:flex; flex-direction:column; gap:2px; min-width:0; padding:0 3px 2px; }
+.sam-theme-option-title{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.sam-theme-option-text strong{ font-size:.93rem; font-weight:900; color:var(--text); line-height:1.6; }
+.sam-theme-option-text small{ font-size:.7rem; color:var(--muted); line-height:1.75; }
+.sam-theme-mode{
+  display:inline-flex; align-items:center; gap:4px; padding:1px 7px; border-radius:99px;
+  border:1px solid var(--line); background:var(--panel2); color:var(--muted);
+  font-size:.61rem; font-weight:800; line-height:1.75; white-space:nowrap;
+}
+.sam-theme-mode::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--gold); }
+.sam-theme-mode.light::before{ background:var(--brand); box-shadow:0 0 0 2px var(--brand-soft); }
+.sam-theme-check{
+  position:absolute; top:-9px; inset-inline-end:-9px; z-index:3; width:27px; height:27px;
+  display:grid; place-items:center; border-radius:50%; background:var(--brand); color:var(--on-brand);
+  font-size:.82rem; font-weight:900; line-height:1;
+  box-shadow:0 0 0 3px var(--panel-solid),0 4px 10px rgba(0,0,0,.3);
+  opacity:0; transform:scale(.4) rotate(-25deg); transition:opacity .18s ease,transform .22s cubic-bezier(.2,.9,.3,1.5);
+}
+.sam-theme-option[aria-checked="true"] .sam-theme-check{ opacity:1; transform:none; }
+
+.sam-theme-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-top:15px; padding-top:13px; border-top:1.5px dashed var(--line);
+}
+.sam-theme-note{
+  display:flex; align-items:flex-start; gap:8px; margin:0; color:var(--muted);
+  font-size:.73rem; line-height:1.95; max-width:46ch;
+}
+.sam-theme-note-dot{
+  flex:0 0 8px; width:8px; height:8px; margin-top:6px; border-radius:50%;
+  background:var(--ok); box-shadow:0 0 0 3px var(--brand-soft);
+}
+.sam-theme-note b{ color:var(--brand); font-weight:800; }
+.sam-theme-done{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:10px 17px; border-radius:13px; border:1.5px solid transparent;
+  background:var(--brand); color:var(--on-brand); font-family:inherit; font-weight:900; font-size:.83rem; line-height:1.5;
+  cursor:pointer; box-shadow:3px 3px 0 var(--brand-shadow);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.sam-theme-done:hover{ transform:translate(-1px,-2px); box-shadow:4px 5px 0 var(--brand-shadow); filter:brightness(1.05); }
+.sam-theme-done:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 var(--brand-shadow); }
+.sam-theme-live{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
+
+/* دکمه‌های پوسته: آیکن پالت به‌جای خورشید/ماه */
+#themeBtn svg, #themeToggle svg, .sam-theme-toggle svg, #aiThemeBtn svg{
+  width:19px; height:19px; display:block; flex:0 0 auto; pointer-events:none;
+}
+#aiThemeBtn{ display:inline-flex !important; align-items:center; justify-content:center; gap:7px; }
+#aiThemeBtn svg{ width:17px; height:17px; }
+#aiThemeBtn span{ pointer-events:none; }
+
+@media (max-width:680px){
+  .sam-theme-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sam-theme-preview{ height:84px; }
+}
+@media (max-width:560px){
+  .sam-theme-overlay{ padding:0; align-items:end; }
+  .sam-theme-card{
+    width:100%; max-height:93vh; max-height:93dvh; border-radius:26px 26px 0 0;
+    padding:10px 13px calc(14px + env(safe-area-inset-bottom,0px));
+    transform:translateY(34px);
+  }
+  .sam-theme-card::before{
+    content:""; display:block; width:44px; height:4px; border-radius:99px;
+    background:var(--line); margin:0 auto 10px;
+  }
+  .sam-theme-head{ margin-bottom:12px; }
+  .sam-theme-card h2{ font-size:1.18rem; }
+  .sam-theme-card .sam-theme-sub{ font-size:.75rem; line-height:1.85; }
+  .sam-theme-close{ flex-basis:34px; width:34px; height:34px; }
+  .sam-theme-grid{ gap:8px; }
+  .sam-theme-option{ padding:8px; gap:7px; border-radius:16px; }
+  .sam-theme-preview{ height:78px; border-radius:11px; background-size:14px 14px; }
+  .stp-bar{ height:17px; padding:0 6px; }
+  .stp-bar b{ width:18px; height:5px; }
+  .stp-board{ inset:22px 7px 6px 7px; gap:7px; }
+  .stp-formula{ min-width:30px; height:30px; font-size:.93rem; border-radius:9px; padding:0 6px; }
+  .stp-lines{ padding-inline-end:30px; gap:4px; }
+  .stp-lines i{ height:4px; }
+  .stp-chip{ inset-inline-end:5px; bottom:5px; font-size:.52rem; padding:0 5px; }
+  .sam-theme-check{ top:-8px; inset-inline-end:-8px; width:24px; height:24px; font-size:.74rem; }
+  .sam-theme-option-text{ padding:0 1px 1px; }
+  .sam-theme-option-text strong{ font-size:.84rem; }
+  .sam-theme-option-text small{ font-size:.65rem; line-height:1.7; }
+  .sam-theme-mode{ font-size:.56rem; padding:0 6px; }
+  .sam-theme-foot{ flex-direction:column-reverse; align-items:stretch; gap:9px; margin-top:12px; padding-top:11px; }
+  .sam-theme-done{ width:100%; padding:11px 15px; }
+  .sam-theme-note{ font-size:.69rem; }
+}
+@media (max-width:350px){
+  .sam-theme-grid{ grid-template-columns:1fr; }
+  .sam-theme-option{ flex-direction:row; align-items:center; }
+  .sam-theme-preview{ flex:0 0 112px; height:66px; }
+  .sam-theme-option-text{ flex:1; }
+}
+@media (prefers-reduced-motion:reduce){
+  .sam-theme-overlay,.sam-theme-card,.sam-theme-option,.stp-formula,.sam-theme-check,.sam-theme-done{ transition:none !important; animation:none !important; }
+}

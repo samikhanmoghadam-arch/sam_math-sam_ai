@@ -25,18 +25,24 @@
     return id;
   }
 
-  // ===== پوسته (مثل صفحهٔ اصلی) =====
+  // ===== پوسته (مثل صفحهٔ اصلی؛ هم‌گام با کل سایت) =====
   const themeBtn = $('themeBtn');
   function applyTheme(light) {
+    // وقتی sam-desk-theme.js فعال است، خودش کلاس‌ها و آیکن دکمه را مدیریت می‌کند.
+    if (window.SamTheme) return;
     document.body.classList.toggle('light', light);
-    if (themeBtn) themeBtn.textContent = light ? '☀ ' : '◐';
+    if (themeBtn) themeBtn.textContent = light ? '🌙' : '☀️';
   }
-  applyTheme(localStorage.getItem(THEME_KEY) === '1');
-  if (themeBtn) themeBtn.addEventListener('click', () => {
-    const next = !document.body.classList.contains('light');
-    try { localStorage.setItem(THEME_KEY, next ? '1' : '0'); } catch { /* ignore */ }
-    applyTheme(next);
-  });
+  if (window.SamTheme) {
+    if (themeBtn) themeBtn.addEventListener('click', () => window.SamTheme.openPicker(themeBtn));
+  } else {
+    applyTheme(localStorage.getItem(THEME_KEY) === '1');
+    if (themeBtn) themeBtn.addEventListener('click', () => {
+      const next = !document.body.classList.contains('light');
+      try { localStorage.setItem(THEME_KEY, next ? '1' : '0'); } catch { /* ignore */ }
+      applyTheme(next);
+    });
+  }
 
   // ===== عناصر =====
   const drop = $('msDrop'), dropEmpty = $('msDropEmpty'), previewWrap = $('msPreviewWrap'), preview = $('msPreview');

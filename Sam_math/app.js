@@ -149,7 +149,18 @@
  // پشتیبانی از آدرس‌هایی مثل index.html?mode=tools (دستیار صوتی و لینک‌ها از این استفاده می‌کنند)
  try{const m=new URLSearchParams(location.search).get('mode');showMode(m&&modeInfo[m]?m:'tools')}catch(_){showMode('tools')}
 
- $('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('sam-math-light',document.body.classList.contains('light')?'1':'0')};if(localStorage.getItem('sam-math-light')==='1')document.body.classList.add('light');
+ // پوستهٔ مشترک کل سایت: کلید اصلی sam-ai-theme و کلیدهای قدیمی هم خوانده می‌شوند.
+ (() => {
+   const themeBtn = $('themeBtn');
+   if (window.SamTheme) {
+     if (themeBtn) themeBtn.onclick = () => window.SamTheme.openPicker(themeBtn);
+     return;
+   }
+   if (themeBtn) themeBtn.onclick = () => { document.body.classList.toggle('light'); try { localStorage.setItem('sam-math-light', document.body.classList.contains('light') ? '1' : '0'); } catch (_) {} };
+   let initialLight = false;
+   try { initialLight = localStorage.getItem('sam-ai-theme') === 'light' || localStorage.getItem('sam-math-light') === '1'; } catch (_) {}
+   if (initialLight) document.body.classList.add('light', 'light-theme', 'day');
+ })();
  renderTopics();
  showTopic('fractions');
 })();

@@ -66,6 +66,12 @@
   const fmt = n => String(+n.toFixed(2));
   const say = text => { status.textContent = text; };
   const isDay = () => body.classList.contains("day");
+  const cssVar3 = (name, fallback) => {
+    try {
+      const v = getComputedStyle(body).getPropertyValue(name).trim();
+      return v || fallback;
+    } catch (_) { return fallback; }
+  };
   const deg = r => Math.round(r * 180 / Math.PI);
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -384,7 +390,7 @@
     const L = LIMIT;
     if (showGrid) {
       ctx.lineWidth = 1;
-      ctx.strokeStyle = isDay() ? "rgba(71,85,105,.22)" : "rgba(148,163,184,.16)";
+      ctx.strokeStyle = cssVar3("--board-grid", isDay() ? "rgba(47,95,208,.14)" : "rgba(245,241,227,.10)");
       ctx.beginPath();
       for (let i = -L; i <= L; i++) {
         strokeLine(project(camRot([i, 0, -L])), project(camRot([i, 0, L])));
@@ -412,7 +418,7 @@
     }
 
     const o = project(camRot([0, 0, 0]));
-    ctx.fillStyle = isDay() ? "#334155" : "#e2e8f0";
+    ctx.fillStyle = cssVar3("--board-axis", isDay() ? "#1f2a44" : "#f5f1e3");
     ctx.beginPath();
     ctx.arc(o[0], o[1], 3, 0, TAU);
     ctx.fill();
@@ -427,7 +433,7 @@
   function draw3() {
     if (dim !== "3d" || !W || !H) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = isDay() ? "#f2f7fc" : "#0b1221";
+    ctx.fillStyle = cssVar3("--board-bg", isDay() ? "#fffdf6" : "#0b241d");
     ctx.fillRect(0, 0, W, H);
     drawGrid();
 

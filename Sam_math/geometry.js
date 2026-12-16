@@ -118,6 +118,15 @@
   // حالت روز/شب و رنگ متن روی بوم
   const isDay = () => document.body.classList.contains("day");
   const isIn3D = () => document.body.classList.contains("dim-3d");
+  // رنگ‌های بوم از پالت فعال «میز مطالعه» خوانده می‌شوند تا با همهٔ رنگ‌ها هماهنگ بماند.
+  function cssVar(name, fallback) {
+    try {
+      const v = getComputedStyle(document.body).getPropertyValue(name).trim();
+      return v || fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
   function tint(hex) {
     if (!isDay() || typeof hex !== "string" || hex[0] !== "#" || hex.length !== 7) return hex;
     const n = parseInt(hex.slice(1), 16);
@@ -738,8 +747,8 @@
     const L = LIMIT * scale;
     const x0 = ox - L, x1 = ox + L, y0 = oy - L, y1 = oy + L;
 
-    // بیرون بوم
-    ctx.fillStyle = isDay() ? "#dfe8f3" : "#06090f";
+    // بیرون بوم (رنگ میز مطالعه)
+    ctx.fillStyle = cssVar("--board-edge", isDay() ? "#e9e0cc" : "#081f19");
     ctx.fillRect(0, 0, W, H);
 
     ctx.save();
@@ -747,15 +756,15 @@
     ctx.rect(x0, y0, x1 - x0, y1 - y0);
     ctx.clip();
 
-    // داخل بوم
-    ctx.fillStyle = isDay() ? "#f8fbff" : "#0b1221";
+    // داخل بوم: دفتر مشق روشن / تخته‌سیاه پالت فعال
+    ctx.fillStyle = cssVar("--board-bg", isDay() ? "#fffdf6" : "#0b241d");
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 
     const unit = scale >= 70 ? 1 : scale >= 30 ? 2 : 5;
     const spacing = unit * scale;
     const k = Math.floor(LIMIT / unit);
 
-    ctx.strokeStyle = isDay() ? "rgba(71,85,105,.22)" : "rgba(148,163,184,.14)";
+    ctx.strokeStyle = cssVar("--board-grid", isDay() ? "rgba(47,95,208,.14)" : "rgba(245,241,227,.10)");
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = -k; i <= k; i++) {
@@ -768,7 +777,7 @@
     }
     ctx.stroke();
 
-    ctx.strokeStyle = tint("#9aabc4");
+    ctx.strokeStyle = cssVar("--board-axis", "#e6dcbf");
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.moveTo(x0, oy);
@@ -780,14 +789,14 @@
     ctx.restore();
 
     // مرز بوم
-    ctx.strokeStyle = "rgba(103,232,249,.55)";
+    ctx.strokeStyle = cssVar("--board-border", isDay() ? "rgba(47,95,208,.4)" : "rgba(255,224,138,.5)");
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
 
     // برچسب محورها و عددها
     const cx = v => Math.min(Math.max(v, 4), W - 14);
     const cy = v => Math.min(Math.max(v, 14), H - 4);
-    ctx.fillStyle = tint("#9aabc4");
+    ctx.fillStyle = cssVar("--board-label", "#e6dcbf");
     ctx.font = "12px system-ui";
     ctx.fillText("x", cx(x1 - 14), cy(oy - 8));
     ctx.fillText("y", cx(ox + 8), cy(y0 + 14));
@@ -813,10 +822,10 @@
     ctx.stroke();
 
     ctx.font = "bold 13px system-ui";
-    ctx.fillStyle = tint("#f1f5f9");
+    ctx.fillStyle = cssVar("--text", "#f5f1e3");
     ctx.fillText(p.label, s.x + 9, s.y - 8);
     ctx.font = "11px system-ui";
-    ctx.fillStyle = tint("#9aabc4");
+    ctx.fillStyle = cssVar("--muted", "#bfd1c5");
     ctx.fillText(`(${fmt(p.x)}, ${fmt(p.y)})`, s.x + 9, s.y + 9);
   }
 
@@ -2298,12 +2307,35 @@
   $("mirrorBtn").addEventListener("click", () =>
     transformSelected(t => ({ x: -t.x, y: t.y }), "شکل نسبت به محور y قرینه شد."));
 
-  $("themeToggle").addEventListener("click", () => {
-    document.body.classList.toggle("day");
-    try { localStorage.setItem("SAM MATH_GEOMETRY_THEME", isDay() ? "day" : "night"); } catch (_) {}
+  function syncThemeDrawing() {
     draw();
     window.dispatchEvent(new Event("samgeo:theme"));
-    say(isDay() ? "حالت روز فعال شد." : "حالت شب فعال شد.");
+  }
+
+  $("themeToggle").addEventListener("click", () => {
+    if (window.SamTheme) {
+      window.SamTheme.openPicker($("themeToggle"));
+      return;
+    }
+    document.body.classList.toggle("day");
+    const light = document.body.classList.contains("day");
+    try { localStorage.setItem("SAM MATH_GEOMETRY_THEME", light ? "day" : "night"); } catch (_) {}
+    syncThemeDrawing();
+    say(light ? "حالت روز فعال شد." : "حالت شب فعال شد.");
+  });
+
+  // با هر تغییر پالت در همین صفحه، بوم‌های دوبعدی و سه‌بعدی دوباره با رنگ‌های پالت جدید رسم می‌شوند
+  window.addEventListener("samthemechange", () => setTimeout(syncThemeDrawing, 0));
+
+  // هم‌گام‌سازی پوسته با بقیهٔ صفحه‌ها (وقتی در تب دیگری پوسته عوض می‌شود)
+  window.addEventListener("storage", e => {
+    if (e.key !== "sam-ai-theme" && e.key !== "sam-math-light" && e.key !== "SAM MATH_GEOMETRY_THEME") return;
+    const light = window.SamTheme
+      ? window.SamTheme.get() === "light"
+      : document.body.classList.contains("day");
+    if (isDay() !== light) document.body.classList.toggle("day", light);
+    // صبر کوتاه تا sam-desk-theme کلاس‌ها را هم اعمال کند، سپس بوم‌ها دوباره رسم شوند
+    setTimeout(syncThemeDrawing, 0);
   });
 
   $("pngBtn")?.addEventListener("click", () => {
@@ -2570,7 +2602,10 @@
   }
 
   try {
-    if (localStorage.getItem("SAM MATH_GEOMETRY_THEME") === "day") document.body.classList.add("day");
+    const initialLight = localStorage.getItem("sam-ai-theme") === "light"
+      || localStorage.getItem("sam-math-light") === "1"
+      || localStorage.getItem("SAM MATH_GEOMETRY_THEME") === "day";
+    if (initialLight) document.body.classList.add("day", "light", "light-theme");
   } catch (_) {}
 
   setTool("select");

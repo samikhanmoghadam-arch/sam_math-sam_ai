@@ -6,20 +6,31 @@
   const SAM_AI_URL = "https://sam-ai-backend.sami-math-lab.workers.dev";
   const STORAGE_KEY = 'sam_ai_conversation_v1';
   const $ = (id) => document.getElementById(id);
-  // Appearance only: independent light/dark preference for the SAM AI page.
-  const themeButton = $('aiThemeBtn');
+  // 1) Appearance only: shared light/dark preference across the whole site (same key as SAM AI).
   const AI_THEME_KEY = 'sam-ai-theme';
+  const themeButton = $('aiThemeBtn');
+  const samTheme = window.SamTheme;
   function applyAITheme(theme) {
+    // با وجود موتور پوستهٔ مشترک، کلاس‌ها و دکمهٔ «رنگ میز» را خودش اداره می‌کند.
+    if (samTheme) return;
     document.body.classList.toggle('light-theme', theme === 'light');
     if (themeButton) {
-      themeButton.textContent = theme === 'light' ? '◐ ' : '◐ ';
-      themeButton.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      const light = theme === 'light';
+      themeButton.textContent = light ? '🌙 تخته‌سیاه' : '☀️ دفتر مشق';
+      themeButton.title = light ? 'تغییر به حالت تخته‌سیاه' : 'تغییر به حالت دفتر مشق';
+      themeButton.setAttribute('aria-label', themeButton.title);
+      themeButton.setAttribute('aria-pressed', light ? 'true' : 'false');
     }
   }
-  applyAITheme(localStorage.getItem(AI_THEME_KEY) === 'light' ? 'light' : 'dark');
+  if (samTheme) {
+    applyAITheme(samTheme.get());
+  } else {
+    applyAITheme(localStorage.getItem(AI_THEME_KEY) === 'light' ? 'light' : 'dark');
+  }
   if (themeButton) themeButton.addEventListener('click', () => {
+    if (samTheme) { samTheme.openPicker(themeButton); return; }
     const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
-    localStorage.setItem(AI_THEME_KEY, next);
+    try { localStorage.setItem(AI_THEME_KEY, next); } catch { /* ignore */ }
     applyAITheme(next);
   });
 
@@ -370,7 +381,7 @@
     article.className = `message ${role}`;
     const avatar = document.createElement('div');
     avatar.className = 'avatar';
-    avatar.textContent = role === 'assistant' ? 'Σ' : '●';
+    avatar.textContent = role === 'assistant' ? 'Σ' : '✎';
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
     if (role === 'assistant') {
